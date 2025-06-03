@@ -253,6 +253,21 @@ export function Header() {
                 </div>
               )}
             </div>
+
+            {/* Solutions - New Dropdown */}
+            <div className="relative">
+              <button onClick={() => toggleDropdown('solutions')} className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors flex items-center ${
+                location.pathname.startsWith('/solutions') ? 'bg-[#EA3A70]/10 text-[#EA3A70]' : 'text-white hover:bg-[#1B1537] hover:text-white'
+              }`}>
+                Solutions
+                <ChevronDownIcon className="h-4 w-4 ml-1" />
+              </button>
+              {openDropdown === 'solutions' && (
+                <div className="absolute top-full left-0 mt-1 w-72 bg-[#1B1537] rounded-lg shadow-lg shadow-black/20 border border-[#2D2755] py-2 z-20">
+                  {/* Add solution items here */}
+                </div>
+              )}
+            </div>
           </nav>
           {/* CTA Buttons */}
           <div className="hidden md:flex items-center space-x-3">
@@ -277,54 +292,137 @@ export function Header() {
         </div>
       </div>
       {/* Mobile menu */}
-      {isMenuOpen && <div className="md:hidden bg-[#1B1537] border-t border-[#2D2755]">
+      {isMenuOpen && (
+        <div className="md:hidden bg-[#1B1537] border-t border-[#2D2755]">
           <div className="px-2 pt-2 pb-3 space-y-1">
-            <Link to="/" className={`block px-3 py-2 rounded-lg font-medium ${location.pathname === '/' ? 'bg-[#EA3A70]/10 text-[#EA3A70]' : 'text-white hover:bg-[#2D2755]/30'}`} onClick={() => setIsMenuOpen(false)}>
-              Home
+            {/* eBranch - First Button */}
+            <Link 
+              to="/ebranch" 
+              className={`block px-3 py-2 rounded-lg font-medium ${
+                location.pathname === '/ebranch' ? 'bg-[#EA3A70]/10 text-[#EA3A70]' : 'text-white hover:bg-[#2D2755]/30'
+              }`} 
+              onClick={() => setIsMenuOpen(false)}
+            >
+              eBranch
             </Link>
-            {/* Mobile Services Section */}
+
+            {/* Services - Second Button */}
             <div className="space-y-1">
-              <button onClick={() => toggleDropdown('mobile-services')} className={`flex justify-between items-center w-full px-3 py-2 rounded-lg font-medium ${location.pathname.startsWith('/services') ? 'bg-[#EA3A70]/10 text-[#EA3A70]' : 'text-white hover:bg-[#2D2755]/30'}`}>
+              <button 
+                onClick={() => toggleDropdown('mobile-services')} 
+                className={`flex justify-between items-center w-full px-3 py-2 rounded-lg font-medium ${
+                  location.pathname.startsWith('/services') ? 'bg-[#EA3A70]/10 text-[#EA3A70]' : 'text-white hover:bg-[#2D2755]/30'
+                }`}
+              >
                 Services
                 <ChevronDownIcon className="h-4 w-4" />
               </button>
-              {openDropdown === 'mobile-services' && <div className="pl-4 space-y-1 border-l border-[#2D2755] ml-3">
-                  {serviceItems.map(item => <Link key={item.name} to={item.href} className="block px-3 py-2 rounded-lg text-sm text-white hover:bg-[#2D2755]/30" onClick={() => setIsMenuOpen(false)}>
+              {openDropdown === 'mobile-services' && (
+                <div className="pl-4 space-y-1 border-l border-[#2D2755] ml-3">
+                  {serviceItems.map(item => (
+                    <Link 
+                      key={item.name} 
+                      to={item.href} 
+                      className="block px-3 py-2 rounded-lg text-sm text-white hover:bg-[#2D2755]/30" 
+                      onClick={() => setIsMenuOpen(false)}
+                    >
                       <div className="font-medium text-white">{item.name}</div>
-                      <div className="text-xs text-gray-400">
-                        {item.description}
-                      </div>
-                    </Link>)}
-                </div>}
+                      <div className="text-xs text-gray-400">{item.description}</div>
+                    </Link>
+                  ))}
+                </div>
+              )}
             </div>
-            <Link to="/ebranch" className={`block px-3 py-2 rounded-lg font-medium ${location.pathname === '/ebranch' ? 'bg-[#EA3A70]/10 text-[#EA3A70]' : 'text-white hover:bg-[#2D2755]/30'}`} onClick={() => setIsMenuOpen(false)}>
-              eBranch
-            </Link>
-            <Link to="/tools" className={`block px-3 py-2 rounded-lg font-medium ${location.pathname === '/tools' ? 'bg-[#EA3A70]/10 text-[#EA3A70]' : 'text-white hover:bg-[#2D2755]/30'}`} onClick={() => setIsMenuOpen(false)}>
-              Tools
-            </Link>
-            <Link to="/pricing" className={`block px-3 py-2 rounded-lg font-medium ${location.pathname === '/pricing' ? 'bg-[#EA3A70]/10 text-[#EA3A70]' : 'text-white hover:bg-[#2D2755]/30'}`} onClick={() => setIsMenuOpen(false)}>
+
+            {/* Company - Third Button */}
+            <div className="space-y-1">
+              <button 
+                onClick={() => toggleDropdown('mobile-company')} 
+                className={`flex justify-between items-center w-full px-3 py-2 rounded-lg font-medium ${
+                  location.pathname === '/about-us' ? 'bg-[#EA3A70]/10 text-[#EA3A70]' : 'text-white hover:bg-[#2D2755]/30'
+                }`}
+              >
+                Company
+                <ChevronDownIcon className="h-4 w-4" />
+              </button>
+              {openDropdown === 'mobile-company' && (
+                <div className="pl-4 space-y-1 border-l border-[#2D2755] ml-3">
+                  <Link 
+                    to="/about-us" 
+                    className="block px-3 py-2 rounded-lg text-sm text-white hover:bg-[#2D2755]/30" 
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    <div className="font-medium text-white">About Us</div>
+                    <div className="text-xs text-gray-400">Learn more about our company</div>
+                  </Link>
+                  <Link 
+                    to="/contact" 
+                    className="block px-3 py-2 rounded-lg text-sm text-white hover:bg-[#2D2755]/30" 
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    <div className="font-medium text-white">Contact Us</div>
+                    <div className="text-xs text-gray-400">Get in touch with our team</div>
+                  </Link>
+                </div>
+              )}
+            </div>
+
+            {/* Pricing - Fourth Button */}
+            <Link 
+              to="/pricing" 
+              className={`block px-3 py-2 rounded-lg font-medium ${
+                location.pathname === '/pricing' ? 'bg-[#EA3A70]/10 text-[#EA3A70]' : 'text-white hover:bg-[#2D2755]/30'
+              }`} 
+              onClick={() => setIsMenuOpen(false)}
+            >
               Pricing
             </Link>
-            {/* Mobile Resources Section */}
+
+            {/* Resources Button */}
             <div className="space-y-1">
-              <button onClick={() => toggleDropdown('mobile-resources')} className={`flex justify-between items-center w-full px-3 py-2 rounded-lg font-medium ${location.pathname.startsWith('/resources') ? 'bg-[#EA3A70]/10 text-[#EA3A70]' : 'text-white hover:bg-[#2D2755]/30'}`}>
+              <button 
+                onClick={() => toggleDropdown('mobile-resources')} 
+                className={`flex justify-between items-center w-full px-3 py-2 rounded-lg font-medium ${
+                  location.pathname.startsWith('/resources') ? 'bg-[#EA3A70]/10 text-[#EA3A70]' : 'text-white hover:bg-[#2D2755]/30'
+                }`}
+              >
                 Resources
                 <ChevronDownIcon className="h-4 w-4" />
               </button>
-              {openDropdown === 'mobile-resources' && <div className="pl-4 space-y-1 border-l border-[#2D2755] ml-3">
-                  {resourceItems.map(item => <Link key={item.name} to={item.href} className="block px-3 py-2 rounded-lg text-sm text-white hover:bg-[#2D2755]/30" onClick={() => setIsMenuOpen(false)}>
+              {openDropdown === 'mobile-resources' && (
+                <div className="pl-4 space-y-1 border-l border-[#2D2755] ml-3">
+                  <Link 
+                    to="/tools" 
+                    className="block px-3 py-2 rounded-lg text-sm text-white hover:bg-[#2D2755]/30" 
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    <div className="font-medium text-white">Tools</div>
+                    <div className="text-xs text-gray-400">Useful business tools and calculators</div>
+                  </Link>
+                  {resourceItems.map(item => (
+                    <button 
+                      key={item.name} 
+                      onClick={(e) => {
+                        if (item.isTutorials) {
+                          e.preventDefault();
+                          setOpenDropdown('tutorials');
+                          setShowCountrySelector(true);
+                        } else {
+                          setIsMenuOpen(false);
+                        }
+                      }}
+                      className="w-full text-left px-3 py-2 rounded-lg text-sm text-white hover:bg-[#2D2755]/30"
+                    >
                       <div className="font-medium text-white">{item.name}</div>
-                      <div className="text-xs text-gray-400">
-                        {item.description}
-                      </div>
-                    </Link>)}
-                </div>}
+                      <div className="text-xs text-gray-400">{item.description}</div>
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
+
+            {/* CTA Button */}
             <div className="pt-4 pb-2 border-t border-[#2D2755]">
-              <Link to="/login" className="block px-3 py-2 text-white font-medium hover:bg-[#2D2755]/30 rounded-lg" onClick={() => setIsMenuOpen(false)}>
-                Login
-              </Link>
               <a 
                 href="https://clientdashboard-hoc.vercel.app/"
                 target="_blank"
@@ -336,7 +434,8 @@ export function Header() {
               </a>
             </div>
           </div>
-        </div>}
+        </div>
+      )}
       {/* Country Selector Modal */}
       {showCountrySelector && <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-[#1B1537] rounded-xl border border-[#2D2755] max-w-md w-full max-h-[90vh] overflow-hidden animate-fadeIn">
