@@ -741,10 +741,15 @@ export function DashboardExperience() {
           </div>
         </div>
         <div className="text-center">
-          <button className="px-6 py-3 bg-[#EA3A70] text-white rounded-lg hover:bg-[#EA3A70]/90 transition-colors inline-flex items-center font-medium shadow-md shadow-[#EA3A70]/20">
-            Try Interactive Demo
-            <ArrowRightIcon className="h-4 w-4 ml-2" />
-          </button>
+         <a 
+  href="https://clientdashboard.houseofcompanies.co.in/"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="px-6 py-3 bg-[#EA3A70] hover:bg-[#EA3A70]/90 text-white rounded-lg transition-colors inline-flex items-center font-medium shadow-md shadow-[#EA3A70]/20"
+>
+   Try Interactive Demo
+  <ArrowRightIcon className="h-4 w-4 ml-2" />
+</a>
         </div>
       </div>
       <style jsx>{`

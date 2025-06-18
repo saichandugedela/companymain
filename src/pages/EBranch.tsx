@@ -38,7 +38,7 @@ export function EBranch() {
           <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80')] opacity-5 bg-cover bg-center mix-blend-overlay"></div>
           <EBranchFeatures />
           <DashboardExperience />
-          <EBranchComparison />
+         
           <PathToIndependence />
           <EBranchPricing />
           <EBranchFAQ />

@@ -373,6 +373,18 @@ export function CompanyFormationPage() {
                 <span className="text-indigo-300 text-sm font-medium">
                   Business Formation
                 </span>
+
+
+  {/* Move CountrySelector to top right */}
+ 
+
+  <div className="absolute top-4 right-4 z-20">
+    <CountrySelector 
+      onCountrySelect={handleCountrySelect} 
+      selectedCountry={selectedCountry} 
+    />
+  </div>
+
               </div>
               <h1 className="text-4xl font-bold text-white mb-4">
                 Company Formation in {currentCountryData.name}
@@ -385,8 +397,8 @@ export function CompanyFormationPage() {
             </div>
           </div>
           <div className="flex flex-col md:flex-row md:items-center gap-4 mt-8">
-            <CountrySelector onCountrySelect={handleCountrySelect} selectedCountry={selectedCountry} />
-            <Link to={`/portal/company-formation/${selectedCountry}`} className="px-6 py-3 bg-[#EA3A70] hover:bg-[#EA3A70]/90 text-white rounded-lg shadow-lg shadow-[#EA3A70]/20 font-medium flex items-center justify-center">
+
+            <Link to={`/pricing`} className="px-6 py-3 bg-[#EA3A70] hover:bg-[#EA3A70]/90 text-white rounded-lg shadow-lg shadow-[#EA3A70]/20 font-medium flex items-center justify-center">
               Start Formation Process
               <ArrowRightIcon className="h-5 w-5 ml-2" />
             </Link>
@@ -1504,7 +1516,7 @@ export function CompanyFormationPage() {
                       </div>
                     </div>
                     <div className="mt-6">
-                      <Link to={`/portal/company-formation/${selectedCountry}`} className="px-6 py-3 bg-[#EA3A70] text-white rounded-lg hover:bg-[#EA3A70]/90 transition-colors inline-flex items-center">
+                      <Link to={`/pricing`} className="px-6 py-3 bg-[#EA3A70] text-white rounded-lg hover:bg-[#EA3A70]/90 transition-colors inline-flex items-center">
                         Start Company Formation
                         <ArrowRightIcon className="h-5 w-5 ml-2" />
                       </Link>
@@ -1666,7 +1678,7 @@ export function CompanyFormationPage() {
             and running in as little as {currentCountryData.processingTime}.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link to="/portal/register" className="px-8 py-4 bg-[#EA3A70] text-white rounded-lg hover:bg-[#EA3A70]/90 transition-colors text-lg font-medium inline-flex items-center">
+            <Link to="https://clientdashboard.houseofcompanies.co.in/" className="px-8 py-4 bg-[#EA3A70] text-white rounded-lg hover:bg-[#EA3A70]/90 transition-colors text-lg font-medium inline-flex items-center">
               Access Portal
               <ArrowRightIcon className="h-5 w-5 ml-2" />
             </Link>

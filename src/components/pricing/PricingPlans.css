@@ -223,103 +223,118 @@ body {
 /* Pricing Plans Grid */
 .pricing-plans {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(3, 1fr); /* Force 3 columns */
+  gap: 1.5rem;
   justify-content: center;
   padding: 2rem;
-  max-width: 1400px; /* Increase maximum width of container */
+  max-width: 1400px;
   margin: 0 auto;
+  align-items: stretch; /* Ensure equal height */
 }
 
 .pricing-card {
   background: rgba(255, 255, 255, 0.03);
-  border-radius: 1rem;
-  padding: 1.5rem;
+  border-radius: 1.5rem;
+  padding: 2rem;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  height: fit-content;
-  max-width: 400px;
-  margin: 1rem;
-  width: 380px; /* Increase from default width */
-  position: relative;
-  border-radius: 20px;
-  padding: 25px;
-  color: var(--text-primary);
+  height: 100%; /* Equal height */
+  width: 100%; /* Full width within grid */
+  max-width: none; /* Remove max-width constraint */
+  margin: 0; /* Remove margin */
   display: flex;
   flex-direction: column;
-  gap: 15px;
-  height: 500px;
-  transform: translateY(0);
-  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-  will-change: transform;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  justify-content: space-between;
+  transition: all 0.3s ease;
 }
 
-.plan-header {
-  margin-bottom: 1.5rem;
-  position: relative;
+/* Update responsive design */
+@media (max-width: 1200px) {
+  .pricing-plans {
+    grid-template-columns: repeat(3, 1fr); /* Maintain 3 columns */
+    padding: 1.5rem;
+    gap: 1rem;
+  }
 }
 
-.plan-tag {
-  position: absolute;
-  top: -0.5rem;
-  right: 0;
-  padding: 0.25rem 0.75rem;
-  border-radius: 1rem;
-  font-size: 0.75rem;
-  font-weight: 500;
+@media (max-width: 1024px) {
+  .pricing-plans {
+    grid-template-columns: repeat(1, 1fr); /* Stack on smaller screens */
+    max-width: 600px; /* Limit width on smaller screens */
+  }
+
+  .pricing-card {
+    padding: 1.5rem;
+  }
 }
 
-.pricing-card:hover {
-   transform: translateY(1px);
-  box-shadow: 
-    0 50px 80px rgba(0, 0, 0, 0.5),
-    0 0 30px rgba(236, 72, 153, 0.3);
+/* Update the featured card styling */
+.pricing-card.featured {
+  transform: scale(1.02);
+  background: linear-gradient(145deg, #1a0f2d, #2a1f3d);
   border-color: var(--primary-color);
+  position: relative;
+  z-index: 1;
+}
+
+/* Add hover effects */
+.pricing-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--primary-color);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
   z-index: 2;
 }
 
-.pricing-card.featured {
-  z-index: 1;
-  background: linear-gradient(145deg, #1a0f2d, #2a1f3d);
-   transform: translateY(1px);
-}
-
 .pricing-card.featured:hover {
-   transform: translateY(1px);
-  box-shadow: 
-    0 60px 100px rgba(0, 0, 0, 0.5),
-    0 0 40px rgba(139, 92, 246, 0.4);
-  border-color: var(--secondary-color);
-  z-index: 3;
+  transform: translateY(-5px) scale(1.02);
 }
 
-/* Remove any duplicate animations or transitions for pricing-card */
-
-.pricing-card.featured:hover {
-   transform: translateY(1px);
-  border-color: var(--secondary-color);
-  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.4);
+/* Update plan header styles */
+.plan-header {
+  text-align: center;
+  margin-bottom: 2rem;
 }
 
-.pricing-card:hover .plan-header {
-  transform: scale(1.02);
+.plan-header h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
 }
 
-.pricing-card:hover .plan-icon {
-  transform: scale(1.2);
-  color: var(--primary-color);
+/* Update pricing display */
+.price {
+  text-align: center;
+  margin: 1.5rem 0;
 }
 
-.pricing-card:hover .price {
-  color: var(--primary-color);
-  transform: scale(1.05);
+/* Update features list */
+.plan-features {
+  flex: 1;
+  margin: 1.5rem 0;
 }
 
-.pricing-card.featured:hover {
-  transform: translateY(-12px);
-  border-color: var(--secondary-color);
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+/* Update buttons */
+.plan-button {
+  width: 100%;
+  padding: 1rem;
+  margin-top: 1.5rem;
+  border-radius: 0.75rem;
+}
+
+/* Add visual separation between sections */
+.pricing-section {
+  position: relative;
+  padding: 4rem 0;
+}
+
+.pricing-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, rgba(236, 72, 153, 0.1) 0%, transparent 70%);
+  pointer-events: none;
 }
 
 .plan-tag {
@@ -535,8 +550,9 @@ body {
 /* Responsive Design */
 @media (max-width: 1200px) {
   .pricing-plans {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(3, 1fr); /* Maintain 3 columns */
+    padding: 1.5rem;
+    gap: 1rem;
   }
 }
 
@@ -1278,23 +1294,28 @@ body {
 /* Pricing Cards */
 .pricing-plans {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
-  gap: 2rem;
+  grid-template-columns: repeat(3, 1fr); /* Force 3 columns */
+  gap: 1.5rem;
   justify-content: center;
   padding: 2rem;
-  max-width: 1400px; /* Increase maximum width of container */
+  max-width: 1400px;
   margin: 0 auto;
+  align-items: stretch; /* Ensure equal height */
 }
 
 .pricing-card {
   background: rgba(255, 255, 255, 0.03);
-  border-radius: 1rem;
-  padding: 1.5rem;
+  border-radius: 1.5rem;
+  padding: 2rem;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  height: fit-content;
-  max-width: 400px;
-  margin: 1rem;
-  width: 380px; /* Increase from default width */
+  height: 100%; /* Equal height */
+  width: 100%; /* Full width within grid */
+  max-width: none; /* Remove max-width constraint */
+  margin: 0; /* Remove margin */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all 0.3s ease;
 }
 
 .plan-header {
@@ -1313,7 +1334,7 @@ body {
 }
 
 .plan-header h2 {
-  font-size: 1.25rem;
+  font-size: 1.5rem;
   color: #fff;
   margin-bottom: 0.5rem;
   padding-top: 0.5rem;
@@ -1347,12 +1368,9 @@ body {
 /* Buttons */
 .plan-button {
   width: 100%;
-  padding: 0.75rem;
-  border-radius: 0.5rem;
-  font-weight: 500;
-  font-size: 0.875rem;
-  transition: all 0.2s ease;
-  margin-top: 1rem;
+  padding: 1rem;
+  margin-top: 1.5rem;
+  border-radius: 0.75rem;
 }
 
 /* Add-ons Section */

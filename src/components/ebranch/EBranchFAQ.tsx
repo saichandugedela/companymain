@@ -62,11 +62,11 @@ export function EBranchFAQ() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
           <div className="relative rounded-xl overflow-hidden border border-[#2D2755] shadow-2xl">
             <img
-              src="https://uploadthingy.s3.us-west-1.amazonaws.com/9EfnDwQL91wGs8fBLsPb5T/banners.png"
+              src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-1.2.1&auto=format&fit=crop&w=2070&q=80"
               alt="eBranch Community Platform"
-              className="w-full h-full object-cover"
+              className="w-full h-[300px] object-cover hover:scale-105 transition-transform duration-500"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0F0B1F] via-transparent to-transparent"></div>
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0F0B1F] via-[#0F0B1F]/50 to-transparent"></div>
             <div className="absolute bottom-0 left-0 right-0 p-6">
               <h3 className="text-2xl font-bold text-white mb-2">
                 Join Our Community
@@ -140,10 +140,11 @@ export function EBranchFAQ() {
             <div className="relative">
               <div className="rounded-xl overflow-hidden border border-[#2D2755] shadow-xl">
                 <img
-                  src="https://uploadthingy.s3.us-west-1.amazonaws.com/bFHsRc5susHAH33RfByqrU/Rocket_banner.png"
-                  alt="Launch your business"
-                  className="w-full h-auto"
+                  src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
+                  alt="Expert consultation"
+                  className="w-full h-[300px] object-cover hover:scale-105 transition-transform duration-500"
                 />
+                <div className="absolute inset-0 bg-gradient-to-tr from-[#0F0B1F] via-[#0F0B1F]/50 to-transparent"></div>
               </div>
               <div className="absolute -bottom-4 -right-4 bg-[#1B1537]/80 backdrop-blur-sm rounded-lg p-3 border border-[#2D2755] shadow-lg">
                 <div className="flex items-center">

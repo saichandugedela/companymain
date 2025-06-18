@@ -2,8 +2,9 @@ import React, { memo } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Home } from './pages/Home';
 import { ServiceTemplate } from './pages/ServiceTemplate';
+import { Services } from './pages/Services';  // Add this import
 import { EBranch } from './pages/EBranch';
-import { Tools } from './pages/Tools'; 
+import { Tools } from './pages/Tools';
 import { Pricing } from './pages/Pricing';
 import { TutorialDetail } from './pages/TutorialDetail';
 import { BranchRegistrationTutorial } from './pages/tutorials/BranchRegistrationTutorial';
@@ -17,11 +18,13 @@ import { MarketingServicesPage } from './pages/services/MarketingServicesPage';
 import { CompanyEssentialsPage } from './pages/services/CompanyEssentialsPage';
 import { Contact } from './pages/Contact';
 import { AboutUs } from './pages/AboutUs';
+import BlogPage from './pages/blog/BlogPage';
 import './styles/globals.css';
 export function App() {
   return <Router>
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/services" element={<Services />} />
         <Route path="/services/company-formation" element={<CompanyFormationPage />} />
         <Route path="/services/mailbox" element={<MailboxPage />} />
         <Route path="/services/accounting" element={<AccountingPage />} />
@@ -31,7 +34,6 @@ export function App() {
         <Route path="/services/marketing" element={<MarketingServicesPage />} />
         <Route path="/services/company-essentials" element={<CompanyEssentialsPage />} />
         <Route path="/services/:serviceId" element={<ServiceTemplate />} />
-        <Route path="/services" element={<ServiceTemplate />} />
         <Route path="/ebranch" element={<EBranch />} />
         <Route path="/tools" element={<Tools />} />
         <Route path="/pricing" element={<Pricing />} />
@@ -60,8 +62,7 @@ export function App() {
         <Route path="/tutorials/:country-business-financing" element={<TutorialDetail />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/about-us" element={<AboutUs />} />
+        <Route path="/blog" element={<BlogPage />} />
       </Routes>
     </Router>;
 }
-
-export default App;

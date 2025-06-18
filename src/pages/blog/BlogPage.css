@@ -1,0 +1,43 @@
+/* Add any custom styles here if needed */
+:root {
+  --card-bg: #1B1537;
+  --text-primary: #ffffff;
+  --text-secondary: #94a3b8;
+  --primary: #EA3A70;
+}
+
+.blog-page {
+  @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12;
+}
+
+.blog-grid {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8;
+}
+
+.blog-card {
+  @apply bg-[#1B1537] rounded-xl overflow-hidden transition-all duration-200;
+}
+
+.blog-card:hover {
+  @apply transform scale-[1.02];
+}
+
+.blog-image {
+  @apply w-full h-48 object-cover;
+}
+
+.blog-content {
+  @apply p-6;
+}
+
+.blog-meta {
+  @apply flex items-center text-sm text-gray-400 mb-3;
+}
+
+.blog-title {
+  @apply text-xl font-semibold text-white mb-4;
+}
+
+.blog-link {
+  @apply flex items-center text-[#EA3A70] text-sm font-medium;
+}

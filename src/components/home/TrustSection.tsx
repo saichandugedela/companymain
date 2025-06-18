@@ -1,5 +1,5 @@
 import React, { useEffect, useState, Children } from 'react';
-import { StarIcon, QuoteIcon, BuildingIcon, GlobeIcon, BarChart2Icon, ChevronRightIcon } from 'lucide-react';
+import { StarIcon, QuoteIcon, BuildingIcon, GlobeIcon, BarChart2Icon, ChevronRightIcon, ChevronLeftIcon } from 'lucide-react';
 import { motion } from 'framer-motion';
 const containerVariants = {
   hidden: {
@@ -79,6 +79,15 @@ export function TrustSection() {
     }, 5000);
     return () => clearInterval(timer);
   }, []);
+
+  const handleNextTestimonial = () => {
+    setActiveTestimonial((current) => (current + 1) % testimonials.length);
+  };
+
+  const handlePrevTestimonial = () => {
+    setActiveTestimonial((current) => (current - 1 + testimonials.length) % testimonials.length);
+  };
+
   return <motion.section className="py-20 bg-[#0A0826] relative overflow-hidden" initial="hidden" whileInView="visible" viewport={{
     once: true,
     margin: '-100px'
@@ -122,9 +131,16 @@ export function TrustSection() {
             </motion.div>)}
         </motion.div>
         {/* Testimonials Section - Enhanced with animations */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div className="relative flex flex-col items-center">
           {/* Main Testimonial */}
-          <motion.div className="bg-[#1B1537] rounded-xl border border-[#2D2755] p-8 relative animate-fade-scale hover-lift" variants={itemVariants}>
+          <motion.div 
+            key={activeTestimonial}
+            className="bg-[#1B1537] rounded-xl border border-[#2D2755] p-8 relative w-full lg:w-3/4 xl:w-2/3 animate-fade-scale hover-lift min-h-[350px]"
+            variants={itemVariants}
+            initial="hidden"
+            animate="visible"
+            exit="hidden"
+          >
             <QuoteIcon className="absolute top-6 right-6 h-8 w-8 text-[#EA3A70]/20" />
             <div className="flex items-center mb-6">
               <img src={testimonials[activeTestimonial].image} alt={testimonials[activeTestimonial].name} className="h-16 w-16 rounded-full object-cover border-2 border-[#2D2755]" />
@@ -155,29 +171,27 @@ export function TrustSection() {
                 {[...Array(testimonials[activeTestimonial].rating)].map((_, i) => <StarIcon key={i} className="h-4 w-4 text-yellow-500" />)}
               </div>
             </div>
+
+            {/* Navigation Arrows on the card */}
+            <button onClick={handlePrevTestimonial} className="absolute left-4 top-1/2 transform -translate-y-1/2 p-2 bg-[#1B1537]/50 rounded-full shadow-lg hover:bg-[#2D2755] transition-colors z-10">
+              <ChevronLeftIcon className="h-6 w-6 text-white" />
+            </button>
+            <button onClick={handleNextTestimonial} className="absolute right-4 top-1/2 transform -translate-y-1/2 p-2 bg-[#1B1537]/50 rounded-full shadow-lg hover:bg-[#2D2755] transition-colors z-10">
+              <ChevronRightIcon className="h-6 w-6 text-white" />
+            </button>
           </motion.div>
-          {/* Testimonial Navigation */}
-          <motion.div className="space-y-4 animate-slide-right" variants={containerVariants}>
-            {testimonials.map((testimonial, index) => <motion.button key={index} variants={itemVariants} onClick={() => setActiveTestimonial(index)} className={`w-full text-left p-4 rounded-xl border transition-all duration-300 hover-scale
-                  ${activeTestimonial === index ? 'bg-[#EA3A70]/20 border-[#EA3A70]/30' : 'bg-[#1B1537] border-[#2D2755] hover:border-[#EA3A70]/30'}`} style={{
-            animationDelay: `${index * 0.1}s`
-          }}>
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center">
-                    <img src={testimonial.image} alt={testimonial.name} className="h-10 w-10 rounded-full object-cover" />
-                    <div className="ml-3">
-                      <h4 className="text-white font-medium">
-                        {testimonial.name}
-                      </h4>
-                      <p className="text-gray-300 text-sm">
-                        {testimonial.company}
-                      </p>
-                    </div>
-                  </div>
-                  <ChevronRightIcon className={`h-5 w-5 transition-colors ${activeTestimonial === index ? 'text-[#EA3A70]' : 'text-gray-500'}`} />
-                </div>
-              </motion.button>)}
-          </motion.div>
+
+          {/* Dot Indicators */}
+          <div className="flex justify-center mt-8 space-x-3">
+            {testimonials.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => setActiveTestimonial(index)}
+                className={`h-3 w-3 rounded-full transition-all duration-300
+                  ${activeTestimonial === index ? 'bg-[#EA3A70] w-5' : 'bg-[#2D2755] hover:bg-[#EA3A70]/50'}`}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </motion.section>;

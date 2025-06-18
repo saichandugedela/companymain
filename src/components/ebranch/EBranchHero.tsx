@@ -194,8 +194,11 @@ export function EBranchHero() {
             {/* Enhanced CTA buttons */}
             <div className="flex flex-wrap gap-4">
               <button className="px-6 py-3 bg-[#EA3A70] text-white rounded-lg hover:bg-[#EA3A70]/90 transition-all duration-300 transform hover:scale-105 hover:shadow-lg hover:shadow-[#EA3A70]/20 flex items-center font-medium backdrop-blur-sm">
+              <Link to="/pricing" className="flex items-center">
+                
                 Get Started
                 <ArrowRightIcon className="h-4 w-4 ml-2" />
+                </Link>
               </button>
               <button className="px-6 py-3 bg-[#1B1537]/40 backdrop-blur-md border border-[#2D2755] text-white rounded-lg hover:bg-[#2D2755]/30 transition-all duration-300 transform hover:scale-105 flex items-center font-medium">
                 Watch Demo
