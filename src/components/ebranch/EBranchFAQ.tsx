@@ -1,47 +1,47 @@
 import React, { useState } from 'react'
-import { ChevronDownIcon, ChevronUpIcon } from 'lucide-react'
+import { ChevronDownIcon, ChevronUpIcon, CalendarIcon } from 'lucide-react'
 export function EBranchFAQ() {
   const [openIndex, setOpenIndex] = useState(0)
   const faqs = [
     {
-      question: 'What services are included in the eBranch platform?',
+      question: 'What exactly is eBranch in relation to your other solutions?',
       answer:
-        'eBranch is an enterprise-grade solution that includes company formation, registered business address, comprehensive mail management, accounting services, tax compliance management, corporate secretarial services, banking assistance, and access to our advanced digital platform. All essential business operations are managed through a single, integrated system.',
+        'eBranch is our comprehensive platform that integrates all our specialized solutions—Company Formation, Mailbox, Tax Filing, Corporate Secretary, Accounting, Legal, and Marketing Services—into a single, unified system. Rather than purchasing these services individually, eBranch provides them all under one subscription, with intelligent coordination between each component.',
     },
     {
-      question: 'How quickly can operations be established?',
+      question: 'How does eBranch compare to traditional service providers?',
       answer:
-        'Through our optimized digital processes, we can establish your business operations within 48 hours. This efficiency is achieved through our streamlined procedures and advanced technological infrastructure, significantly faster than traditional establishment methods which typically require 4-6 weeks.',
+        'Traditional business services typically require multiple providers with separate systems, costs, and approaches. eBranch replaces this fragmented model with a unified platform that handles all aspects of European business operations. This integration eliminates coordination overhead, reduces costs by up to 80%, and provides unprecedented visibility across your entire business.',
     },
     {
-      question: 'Do I need to travel to the Netherlands to set up my company?',
+      question: 'Is company formation really possible in 48 hours?',
       answer:
-        'No, our entire process can be completed remotely. We handle all local requirements, allowing you to establish and manage your Dutch company from anywhere in the world. All necessary meetings and document signings can be conducted online through our secure digital platform.',
+        'Yes. Our Formation Agent streamlines the process by preparing all documentation simultaneously, submitting through optimized channels, and leveraging digital verification methods. The system eliminates the administrative delays that traditionally extend this process to weeks.',
     },
     {
-      question: 'How does the digital dashboard work?',
+      question: 'How does eBranch handle multiple European jurisdictions?',
       answer:
-        'Our digital dashboard is a secure online platform that provides real-time access to all aspects of your Dutch business. You can view financial statements, tax filings, compliance deadlines, important documents, and communicate with your dedicated account manager. The dashboard is accessible 24/7 from any device with internet access.',
+        'The platform is built from the ground up to operate across all European countries. It continuously monitors regulatory changes in each jurisdiction, maintains country-specific knowledge bases, and automatically applies the correct requirements based on where you operate. This eliminates the need for multiple service providers across different countries.',
     },
     {
-      question: 'Are there any additional costs beyond the monthly fee?',
+      question: 'Can I start with just one solution and expand later?',
       answer:
-        'No, our monthly fee is all-inclusive. There are no hidden costs or surprise fees. The only exceptions would be extraordinary services not covered in your selected plan, which would be clearly communicated in advance. We believe in transparent pricing and predictable costs for your business.',
+        "While we do offer individual solutions, eBranch provides significantly greater value through its integrated approach. The platform's power comes from how the solutions work together to create a coherent business operation. However, we do offer migration paths for clients who started with individual services and wish to upgrade to the full eBranch platform.",
     },
     {
-      question: 'What kind of support is included with eBranch?',
+      question: 'How is my business information protected?',
       answer:
-        "All eBranch packages include dedicated support from our team of Dutch business experts. Depending on your package, you'll have access to email support, phone support, or a dedicated account manager. Our team can assist with any questions or issues related to your Dutch business operations.",
+        'eBranch employs enterprise-grade security protocols, including end-to-end encryption, strict access controls, and continuous monitoring. Your data is stored in compliance with GDPR and other European regulations, with clearly defined access parameters and comprehensive audit trails.',
     },
     {
-      question: 'How do I open a Dutch business bank account?',
+      question: 'How does the platform evolve over time?',
       answer:
-        'Opening a Dutch business bank account is included in our Professional and Enterprise packages. We handle the entire application process with our partner banks, prepare all necessary documentation, and guide you through any required verification steps. For Essential package clients, we can provide this service for an additional fee.',
+        'As technology advances, new capabilities are continuously integrated into the platform. Current subscribers benefit from these enhancements while maintaining their original pricing for 5 years from subscription date, creating increasing value over time.',
     },
     {
-      question: 'What happens if I want to cancel my eBranch subscription?',
+      question: 'How can I see the system in action?',
       answer:
-        "You can cancel your eBranch subscription with 30 days' notice. We'll provide you with all your company documents and data, and assist with the transition to ensure continuity for your business. There are no cancellation penalties, and we offer prorated refunds for any unused portion of your paid subscription.",
+        'We offer comprehensive demonstrations showing exactly how eBranch manages real-world business scenarios. These demonstrations can be customized to your specific industry and operational requirements.',
     },
   ]
   const toggleFAQ = (index: number) => {
@@ -52,49 +52,14 @@ export function EBranchFAQ() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="text-3xl font-bold text-white mb-4">
-            Frequently Asked Questions
+            Essential Information
           </h2>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto">
             Everything you need to know about establishing and running your
-            Dutch business with eBranch
+            business with eBranch
           </p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-          <div className="relative rounded-xl overflow-hidden border border-[#2D2755] shadow-2xl">
-            <img
-              src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-1.2.1&auto=format&fit=crop&w=2070&q=80"
-              alt="eBranch Community Platform"
-              className="w-full h-[300px] object-cover hover:scale-105 transition-transform duration-500"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0F0B1F] via-[#0F0B1F]/50 to-transparent"></div>
-            <div className="absolute bottom-0 left-0 right-0 p-6">
-              <h3 className="text-2xl font-bold text-white mb-2">
-                Join Our Community
-              </h3>
-              <p className="text-gray-300">
-                Connect with other business owners who have expanded to the
-                Netherlands using eBranch
-              </p>
-            </div>
-          </div>
-          <div className="relative rounded-xl overflow-hidden border border-[#2D2755] shadow-2xl">
-            <img
-              src="https://uploadthingy.s3.us-west-1.amazonaws.com/osQA9AYWibpfFAkrUjLCwg/profile.jpg"
-              alt="eBranch Dashboard"
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0F0B1F] via-transparent to-transparent"></div>
-            <div className="absolute bottom-0 left-0 right-0 p-6">
-              <h3 className="text-2xl font-bold text-white mb-2">
-                Powerful Dashboard
-              </h3>
-              <p className="text-gray-300">
-                Manage your Dutch business operations from a single platform
-              </p>
-            </div>
-          </div>
-        </div>
-        <div className="bg-[#1B1537]/80 backdrop-blur-sm rounded-xl border border-[#2D2755] overflow-hidden">
+        <div className="bg-[#1B1537]/80 backdrop-blur-sm rounded-xl border border-[#2D2755] overflow-hidden mb-12">
           <div className="divide-y divide-[#2D2755]">
             {faqs.map((faq, index) => (
               <div key={index} className="overflow-hidden">
@@ -122,45 +87,16 @@ export function EBranchFAQ() {
             ))}
           </div>
         </div>
-        <div className="mt-16 bg-[#1B1537]/80 backdrop-blur-sm rounded-xl p-8 border border-[#2D2755] shadow-lg">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-            <div>
-              <h3 className="text-2xl font-bold text-white mb-4">
-                Still have questions?
-              </h3>
-              <p className="text-gray-300 mb-6">
-                Our team of Dutch business experts is ready to help you with any
-                questions you might have about establishing and operating your
-                business in the Netherlands.
-              </p>
-              <button className="px-6 py-3 bg-[#EA3A70] text-white rounded-lg hover:bg-[#EA3A70]/90 transition-colors flex items-center font-medium shadow-md shadow-[#EA3A70]/20">
-                Schedule a Consultation
-              </button>
-            </div>
-            <div className="relative">
-              <div className="rounded-xl overflow-hidden border border-[#2D2755] shadow-xl">
-                <img
-                  src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80"
-                  alt="Expert consultation"
-                  className="w-full h-[300px] object-cover hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-tr from-[#0F0B1F] via-[#0F0B1F]/50 to-transparent"></div>
-              </div>
-              <div className="absolute -bottom-4 -right-4 bg-[#1B1537]/80 backdrop-blur-sm rounded-lg p-3 border border-[#2D2755] shadow-lg">
-                <div className="flex items-center">
-                  <div className="p-2 rounded-full bg-[#EA3A70]/20 mr-3">
-                    <div className="h-3 w-3 rounded-full bg-[#EA3A70]"></div>
-                  </div>
-                  <p className="text-white text-sm">
-                    Expert Advisors Available
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div className="bg-[#1B1537]/80 backdrop-blur-sm rounded-xl p-8 border border-[#2D2755] text-center">
+          <h3 className="text-2xl font-bold text-white mb-6">
+            Ready to see eBranch in action?
+          </h3>
+          <button className="px-6 py-3 bg-[#EA3A70] text-white rounded-lg hover:bg-[#EA3A70]/90 transition-colors inline-flex items-center font-medium">
+            <CalendarIcon className="h-5 w-5 mr-2" />
+            Schedule a Demonstration
+          </button>
         </div>
       </div>
     </section>
   )
 }
-export default EBranchFAQ;

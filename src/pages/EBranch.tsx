@@ -1,12 +1,14 @@
 import React, { Children } from 'react'
 import { motion } from 'framer-motion'
 import { EBranchHero } from '../components/ebranch/EBranchHero'
-import { EBranchFeatures } from '../components/ebranch/EBranchFeatures'
-import { DashboardExperience } from '../components/ebranch/DashboardExperience'
+import { MiddlemenRevolution } from '../components/ebranch/MiddlemenRevolution'
+import { KeyFeatures } from '../components/ebranch/KeyFeatures'
+import { IntegrationLayer } from '../components/ebranch/IntegrationLayer'
 import { EBranchComparison } from '../components/ebranch/EBranchComparison'
-import { PathToIndependence } from '../components/ebranch/PathToIndependence'
 import { EBranchPricing } from '../components/ebranch/EBranchPricing'
+import { BeyondAdministration } from '../components/ebranch/BeyondAdministration'
 import { EBranchFAQ } from '../components/ebranch/EBranchFAQ'
+import { CallToAction } from '../components/ebranch/CallToAction'
 import { Header } from '../components/layout/Header'
 import { Footer } from '../components/layout/Footer'
 const pageVariants = {
@@ -36,12 +38,14 @@ export function EBranch() {
           {/* Animated gradient background */}
           <div className="absolute inset-0 bg-gradient-radial from-[#EA3A70]/10 via-transparent to-transparent animate-pulse-slow"></div>
           <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80')] opacity-5 bg-cover bg-center mix-blend-overlay"></div>
-          <EBranchFeatures />
-          <DashboardExperience />
-         
-          <PathToIndependence />
+          <MiddlemenRevolution />
+          <KeyFeatures />
+          <IntegrationLayer />
+          <EBranchComparison />
           <EBranchPricing />
+          <BeyondAdministration />
           <EBranchFAQ />
+          <CallToAction />
         </div>
       </main>
       <Footer />

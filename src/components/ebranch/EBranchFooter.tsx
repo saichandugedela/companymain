@@ -7,7 +7,7 @@ export function EBranchFooter() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           <div>
             <div className="mb-5">
-              <img src="/sample_dashboard_banner.png" alt="eBranch Logo" className="h-12 w-auto rounded-md" />
+              <img src="https://uploadthingy.s3.us-west-1.amazonaws.com/24t42cBe4oWwMUwS2xaPtn/sample_dashboard_banner.png" alt="eBranch Logo" className="h-12 w-auto rounded-md" />
             </div>
             <p className="text-gray-400 mb-6">
               Your complete Dutch business solution. Launch and manage your

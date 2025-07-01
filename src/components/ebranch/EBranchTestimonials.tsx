@@ -149,4 +149,3 @@ export function EBranchTestimonials() {
     </section>
   )
 }
-export default EBranchTestimonials;

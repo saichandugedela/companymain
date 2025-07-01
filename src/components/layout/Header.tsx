@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { MenuIcon, XIcon, BuildingIcon, ChevronDownIcon, BookOpenIcon, PercentIcon, CoinsIcon, FileTextIcon, UsersIcon, GlobeIcon, SearchIcon, CheckIcon, ChevronUpIcon } from 'lucide-react';
 import { countries } from '../../constants/countries';
@@ -155,13 +155,31 @@ export function Header() {
   const [showCountrySelector, setShowCountrySelector] = useState(false);
   const [countrySearchQuery, setCountrySearchQuery] = useState('');
   const location = useLocation();
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   const toggleDropdown = (dropdown: string) => {
     setOpenDropdown(openDropdown === dropdown ? null : dropdown);
   };
 
+  // Handle click outside to close dropdown
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setOpenDropdown(null);
+      }
+    };
+
+    if (openDropdown) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [openDropdown]);
+
   // Handle country change
-  const handleCountryChange = (country) => {
+  const handleCountryChange = (country: string) => {
     setSelectedCountry(country);
     setShowCountrySelector(false);
     // Save country preference to localStorage
@@ -171,13 +189,15 @@ export function Header() {
   // Load selected country from localStorage on initial load
   useEffect(() => {
     const savedCountry = localStorage.getItem('preferredCountry');
-    if (savedCountry && countries[savedCountry]) {
+    if (savedCountry && countries[savedCountry as keyof typeof countries]) {
       setSelectedCountry(savedCountry);
     }
   }, []);
 
   // Filter countries based on search query
-  const filteredCountries = Object.keys(countries).filter(code => countries[code].toLowerCase().includes(countrySearchQuery.toLowerCase()));
+  const filteredCountries = Object.keys(countries).filter(code => 
+    countries[code as keyof typeof countries].toLowerCase().includes(countrySearchQuery.toLowerCase())
+  );
 
   // Tutorial categories and items
   const tutorialCategories = [
@@ -186,13 +206,13 @@ export function Header() {
       icon: BookOpenIcon,
       items: [
         {
-          name: `Choosing the Right ${countries[selectedCountry]} Business Entity`,
+          name: `Choosing the Right ${countries[selectedCountry as keyof typeof countries]} Business Entity`,
           description: 'Find the best legal structure for your needs',
           href: `/tutorials/choosing-${selectedCountry}-business-entity`,
           countrySpecific: true,
         },
         {
-          name: `Required Documents for ${countries[selectedCountry]} Registration`,
+          name: `Required Documents for ${countries[selectedCountry as keyof typeof countries]} Registration`,
           description: 'Prepare all necessary paperwork',
           href: `/tutorials/required-documents-${selectedCountry}`,
           countrySpecific: true,
@@ -210,14 +230,14 @@ export function Header() {
       icon: BuildingIcon,
       items: [
         {
-          name: `Setting Up a ${countries[selectedCountry]} Company`,
+          name: `Setting Up a ${countries[selectedCountry as keyof typeof countries]} Company`,
           description: 'Create a private limited company',
           href: `/tutorials/setting-up-${selectedCountry}-company`,
           countrySpecific: true,
         },
         {
-          name: `Branch Registration in ${countries[selectedCountry]}`,
-          description: `Establish a foreign branch in ${countries[selectedCountry]}`,
+          name: `Branch Registration in ${countries[selectedCountry as keyof typeof countries]}`,
+          description: `Establish a foreign branch in ${countries[selectedCountry as keyof typeof countries]}`,
           href: `/tutorials/branch-registration/${selectedCountry}`,
           countrySpecific: true,
         },
@@ -240,13 +260,13 @@ export function Header() {
       icon: PercentIcon,
       items: [
         {
-          name: `${countries[selectedCountry]} VAT Requirements`,
+          name: `${countries[selectedCountry as keyof typeof countries]} VAT Requirements`,
           description: 'Understand value-added tax obligations',
           href: `/tutorials/${selectedCountry}-vat-requirements`,
           countrySpecific: true,
         },
         {
-          name: `Corporate Tax Filing in ${countries[selectedCountry]}`,
+          name: `Corporate Tax Filing in ${countries[selectedCountry as keyof typeof countries]}`,
           description: 'Annual corporate tax procedures',
           href: `/tutorials/${selectedCountry}-corporate-tax-filing`,
           countrySpecific: true,
@@ -264,13 +284,13 @@ export function Header() {
       icon: CoinsIcon,
       items: [
         {
-          name: `${countries[selectedCountry]} Business Bank Account`,
+          name: `${countries[selectedCountry as keyof typeof countries]} Business Bank Account`,
           description: 'Opening and managing accounts',
           href: `/tutorials/${selectedCountry}-business-bank-account`,
           countrySpecific: true,
         },
         {
-          name: `Business Financing in ${countries[selectedCountry]}`,
+          name: `Business Financing in ${countries[selectedCountry as keyof typeof countries]}`,
           description: 'Funding sources in your target country',
           href: `/tutorials/${selectedCountry}-business-financing`,
           countrySpecific: true,
@@ -288,13 +308,13 @@ export function Header() {
       icon: FileTextIcon,
       items: [
         {
-          name: `${countries[selectedCountry]} Compliance Calendar`,
+          name: `${countries[selectedCountry as keyof typeof countries]} Compliance Calendar`,
           description: 'Key deadlines for companies',
           href: `/tutorials/${selectedCountry}-compliance-calendar`,
           countrySpecific: true,
         },
         {
-          name: `UBO Registration in ${countries[selectedCountry]}`,
+          name: `UBO Registration in ${countries[selectedCountry as keyof typeof countries]}`,
           description: 'Ultimate beneficial owner requirements',
           href: `/tutorials/${selectedCountry}-ubo-registration`,
           countrySpecific: true,
@@ -312,13 +332,13 @@ export function Header() {
       icon: UsersIcon,
       items: [
         {
-          name: `Hiring Employees in ${countries[selectedCountry]}`,
+          name: `Hiring Employees in ${countries[selectedCountry as keyof typeof countries]}`,
           description: 'Employment regulations explained',
           href: `/tutorials/hiring-employees-${selectedCountry}`,
           countrySpecific: true,
         },
         {
-          name: `${countries[selectedCountry]} Employment Contracts`,
+          name: `${countries[selectedCountry as keyof typeof countries]} Employment Contracts`,
           description: 'Legal requirements explained',
           href: `/tutorials/${selectedCountry}-employment-contracts`,
           countrySpecific: true,
@@ -344,7 +364,7 @@ export function Header() {
             </Link>
           </div>
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-1">
+          <nav className="hidden md:flex items-center space-x-1" ref={dropdownRef}>
             {navigationItems.map((item) => (
               item.type === 'dropdown' && item.name !== 'Resources' ? (
                 <div key={item.name} className="relative">
@@ -453,7 +473,7 @@ export function Header() {
                 <ChevronDownIcon className="h-4 w-4 ml-1" />
               </button>
               {openDropdown === 'tutorials' && (
-                <div className="absolute top-full right-0 mt-1 w-[600px] bg-[#1B1537] rounded-lg shadow-lg shadow-black/20 border border-[#2D2755] p-4 z-20">
+                <div className="absolute top-full right-0 mt-1 w-[600px] bg-[#1B1537] rounded-lg shadow-lg shadow-black/20 border border-[#2D2755] p-4 z-20 max-h-[70vh] overflow-y-auto">
                   <div className="flex justify-between items-center mb-4 pb-2 border-b border-[#2D2755]">
                     <div className="flex items-center">
                       <span className="text-2xl mr-2" aria-hidden="true">
@@ -464,7 +484,7 @@ export function Header() {
                           Currently viewing
                         </div>
                         <div className="text-white font-medium">
-                          {countries[selectedCountry]}
+                          {countries[selectedCountry as keyof typeof countries]}
                         </div>
                       </div>
                     </div>
@@ -631,7 +651,7 @@ export function Header() {
                     {getCountryFlag(selectedCountry)}
                   </span>
                   <span className="text-white font-medium">
-                    {countries[selectedCountry]}
+                    {countries[selectedCountry as keyof typeof countries]}
                   </span>
                 </div>
                 <button
@@ -741,7 +761,7 @@ export function Header() {
                           {getCountryFlag(countryCode)}
                         </span>
                         <span className="text-white">
-                          {countries[countryCode]}
+                          {countries[countryCode as keyof typeof countries]}
                         </span>
                       </div>
                       {selectedCountry === countryCode && <CheckIcon className="h-4 w-4 text-[#EA3A70]" />}
@@ -760,7 +780,7 @@ export function Header() {
                             {getCountryFlag(countryCode)}
                           </span>
                           <span className="text-white">
-                            {countries[countryCode]}
+                            {countries[countryCode as keyof typeof countries]}
                           </span>
                         </div>
                         {selectedCountry === countryCode && <CheckIcon className="h-4 w-4 text-[#EA3A70]" />}

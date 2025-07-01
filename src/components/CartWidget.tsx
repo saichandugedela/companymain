@@ -21,6 +21,9 @@ export function CartWidget({
 }: CartWidgetProps) {
   const [cartItems, setCartItems] = useState<CartItem[]>(items);
   const [showAddons, setShowAddons] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
+  const [customerEmail, setCustomerEmail] = useState('');
+  
   useEffect(() => {
     setCartItems(items);
   }, [items]);
@@ -33,7 +36,7 @@ export function CartWidget({
     },
     ebranch: {
       name: 'eBranch',
-      price: 1495,
+      price: 1995,
       interval: 'year',
       type: 'plan'
     }
@@ -97,6 +100,75 @@ export function CartWidget({
     acc[key].push(item);
     return acc;
   }, {} as Record<string, CartItem[]>);
+  // Function to generate Stripe payment link
+  const handleProceedToPayment = async () => {
+    try {
+      // Validate email
+      if (!customerEmail || !customerEmail.includes('@')) {
+        alert('Please enter a valid email address');
+        return;
+      }
+
+      setIsLoading(true);
+
+      // Prepare cart items for the backend
+      const items = cartItems.map(item => ({
+        name: item.name,
+        price: item.included ? 0 : item.price,
+        quantity: 1,
+        description: `${item.name} service${item.country ? ` for ${item.country}` : ''}`
+      }));
+
+      const requestBody = {
+        amount: total,
+        currency: 'eur',
+        description: 'House of Companies Services',
+        items: items,
+        customerEmail: customerEmail
+      };
+
+      console.log('Sending request to backend:', {
+        url: 'https://backend-stripe-3.onrender.com/create-checkout-session',
+        method: 'POST',
+        body: requestBody
+      });
+
+      // Call backend to create Stripe checkout session
+      const response = await fetch('https://backend-stripe-3.onrender.com/create-checkout-session', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(requestBody),
+      });
+
+      console.log('Response status:', response.status);
+      console.log('Response headers:', response.headers);
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error('Response error:', errorText);
+        throw new Error(`HTTP ${response.status}: ${errorText}`);
+      }
+
+      const data = await response.json();
+      console.log('Response data:', data);
+
+      if (data.success && data.url) {
+        // Redirect to Stripe Checkout
+        window.location.href = data.url;
+      } else {
+        throw new Error(data.error || 'Failed to create payment session');
+      }
+
+    } catch (error) {
+      console.error('Payment error:', error);
+      const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
+      alert(`Payment setup failed: ${errorMessage}`);
+    } finally {
+      setIsLoading(false);
+    }
+  };
   return <div className="bg-white rounded-lg border border-gray-200 p-6">
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center">
@@ -176,22 +248,33 @@ export function CartWidget({
       <div className="space-y-3 mb-6">
         <div className="flex justify-between text-sm">
           <span className="text-gray-500">Subtotal</span>
-          <span className="font-medium">€{subtotal.toFixed(2)}</span>
+          <span className="font-medium text-black">€{subtotal.toFixed(2)}</span>
         </div>
         <div className="flex justify-between text-sm">
           <span className="text-gray-500">VAT (21%)</span>
-          <span className="font-medium">€{vat.toFixed(2)}</span>
+          <span className="font-medium text-black">€{vat.toFixed(2)}</span>
         </div>
         <div className="flex justify-between text-lg font-bold border-t border-gray-200 pt-3">
           <span>Total</span>
           <span>€{total.toFixed(2)}</span>
         </div>
       </div>
-      <Link to="/payment" className="w-full">
-        <button className="w-full bg-[#EA3A70] text-white py-3 px-4 rounded-lg hover:bg-[#EA3A70]/90 flex items-center justify-center font-medium transition-colors">
-          <EuroIcon className="h-5 w-5 mr-2" />
-          Proceed to Payment
-        </button>
-      </Link>
+      <input
+        type="email"
+        placeholder="Enter your email"
+        value={customerEmail}
+        onChange={(e) => setCustomerEmail(e.target.value)}
+        style={{ color: 'black' }}
+        className="border rounded px-3 py-2 mb-4 w-full"
+        required
+      />
+      <button 
+        onClick={handleProceedToPayment}
+        disabled={isLoading || !customerEmail || !customerEmail.includes('@')}
+        className="w-full bg-[#EA3A70] text-white py-3 px-4 rounded-lg hover:bg-[#EA3A70]/90 flex items-center justify-center font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        <EuroIcon className="h-5 w-5 mr-2" />
+        {isLoading ? 'Creating payment...' : 'Proceed to Payment'}
+      </button>
     </div>;
 }

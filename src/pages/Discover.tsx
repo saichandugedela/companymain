@@ -1,459 +1,354 @@
-import React, { useState } from 'react';
-import { RocketIcon, SparklesIcon, ZapIcon, BrainIcon, FileTextIcon, BarChart2Icon, GlobeIcon, ShieldIcon, CreditCardIcon, LightbulbIcon, TrendingUpIcon, ReceiptIcon, BookOpenIcon, ArrowRightIcon, CheckCircleIcon, StarIcon, EyeIcon, PlayIcon, CalendarIcon, DollarSignIcon, HeartIcon, ThumbsUpIcon } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { SearchIcon, FilterIcon, CalendarIcon, MapPinIcon, ArrowRightIcon, BookOpenIcon, ClockIcon, UserIcon, TagIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { Header } from '../components/layout/Header';
+import { Footer } from '../components/layout/Footer';
+import { createClient } from '@supabase/supabase-js';
+
+// TODO: Create .env.local file with these variables:
+// VITE_SUPABASE_URL=https://ioztpmluibvrvkvywvnp.supabase.co
+// VITE_SUPABASE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpkZnRqbXpjdmRueGZneGNndGhnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDI1MzM2NDgsImV4cCI6MjA1ODEwOTY0OH0.RMmM4DInCRNH4eQ4iEMM90z57ncKo9ZXo6HStzfn8pM
+
+const supabaseUrl = 'https://ioztpmluibvrvkvywvnp.supabase.co';
+const supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpkZnRqbXpjdmRueGZneGNndGhnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDI1MzM2NDgsImV4cCI6MjA1ODEwOTY0OH0.RMmM4DInCRNH4eQ4iEMM90z57ncKo9ZXo6HStzfn8pM';
+export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+
+interface BlogPost {
+  id: number;
+  title: string;
+  country: string;
+  blog_content: string;
+  image_url: string;
+  created_at?: string;
+  author?: string;
+  category?: string;
+  read_time?: number;
+}
+
 export function Discover() {
-  const [activeFeature, setActiveFeature] = useState(0);
-  const [activeTab, setActiveTab] = useState('all');
-  const productUpdates = [{
+  const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
+  const [filteredPosts, setFilteredPosts] = useState<BlogPost[]>([]);
+  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedCountry, setSelectedCountry] = useState('all');
+  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [loading, setLoading] = useState(true);
+
+  // Mock data - replace this with actual API call to your blog_posts table
+  useEffect(() => {
+    // Simulate API call to fetch blog posts
+    const fetchBlogPosts = async () => {
+      try {
+        // Replace this with your actual API endpoint
+        // const response = await fetch('/api/blog-posts');
+        // const data = await response.json();
+        
+        // Mock data for demonstration
+        const mockData: BlogPost[] = [
+          {
     id: 1,
-    title: 'AI-Powered Document Analysis',
-    description: 'Our advanced AI can now analyze complex legal and financial documents in seconds, extracting key information and flagging important clauses automatically.',
-    image: 'https://images.unsplash.com/photo-1633613286991-611fe299c4be?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
-    category: 'Artificial Intelligence',
-    icon: <BrainIcon className="h-6 w-6" />,
-    stats: [{
-      label: 'Time saved',
-      value: '87%'
-    }, {
-      label: 'Accuracy',
-      value: '99.2%'
-    }],
-    demoLink: '/demo/document-analysis',
-    badgeText: 'New'
-  }, {
+            title: "Complete Guide to Setting Up a Business in the Netherlands",
+            country: "Netherlands",
+            blog_content: "Starting a business in the Netherlands offers numerous advantages including a strategic location in Europe, excellent infrastructure, and a business-friendly environment. This comprehensive guide covers everything from company registration to tax obligations and compliance requirements...",
+            image_url: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+            created_at: "2024-01-15",
+            author: "Business Development Team",
+            category: "Business Formation",
+            read_time: 8
+          },
+          {
     id: 2,
-    title: 'Self-Serve VAT Return Filing',
-    description: 'Complete your VAT returns in minutes with our AI-guided interface. The system analyzes your transactions and prepares your return with minimal input required.',
-    image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
-    category: 'Tax Automation',
-    icon: <ReceiptIcon className="h-6 w-6" />,
-    stats: [{
-      label: 'Filing time',
-      value: '5 min'
-    }, {
-      label: 'User satisfaction',
-      value: '4.9/5'
-    }],
-    demoLink: '/demo/vat-filing',
-    badgeText: 'Popular'
-  }, {
+            title: "VAT Registration Process in Germany: Step-by-Step Guide",
+            country: "Germany",
+            blog_content: "Germany's VAT system is one of the most complex in Europe, but understanding it is crucial for businesses operating in the German market. This guide breaks down the registration process, requirements, and ongoing obligations...",
+            image_url: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+            created_at: "2024-01-12",
+            author: "Tax Advisory Team",
+            category: "Tax Compliance",
+            read_time: 6
+          },
+          {
     id: 3,
-    title: 'AI Financial Statement Generator',
-    description: 'Transform your financial data into professionally formatted financial statements with a single click. Our AI handles the complex accounting logic for you.',
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
-    category: 'Financial Automation',
-    icon: <BarChart2Icon className="h-6 w-6" />,
-    stats: [{
-      label: 'Preparation time',
-      value: '2 min'
-    }, {
-      label: 'Compliance rate',
-      value: '100%'
-    }],
-    demoLink: '/demo/financial-statements',
-    badgeText: 'Trending'
-  }, {
+            title: "E-commerce Business Setup in France: Legal Requirements",
+            country: "France",
+            blog_content: "France's e-commerce sector is booming, but navigating the legal landscape can be challenging. Learn about the essential requirements for setting up an online business, including consumer protection laws and digital service regulations...",
+            image_url: "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+            created_at: "2024-01-10",
+            author: "Legal Team",
+            category: "E-commerce",
+            read_time: 7
+          },
+          {
     id: 4,
-    title: 'Branch Registration Wizard',
-    description: 'Register a Dutch branch of your foreign company without expensive legal fees. Our step-by-step wizard handles all the complex paperwork and filings.',
-    image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
-    category: 'Business Formation',
-    icon: <GlobeIcon className="h-6 w-6" />,
-    stats: [{
-      label: 'Cost savings',
-      value: '€2,500+'
-    }, {
-      label: 'Completion time',
-      value: '48 hrs'
-    }],
-    demoLink: '/demo/branch-registration',
-    badgeText: 'Cost-Effective'
-  }, {
+            title: "Corporate Tax Planning Strategies for EU Businesses",
+            country: "European Union",
+            blog_content: "Effective tax planning is essential for businesses operating across multiple EU countries. This article explores various strategies to optimize your tax position while ensuring full compliance with EU regulations...",
+            image_url: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+            created_at: "2024-01-08",
+            author: "Tax Strategy Team",
+            category: "Tax Planning",
+            read_time: 10
+          },
+          {
     id: 5,
-    title: 'AI Tax Objection Generator',
-    description: 'Received an incorrect tax assessment? Our AI can generate a legally sound objection letter in minutes based on your specific situation.',
-    image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
-    category: 'Legal Automation',
-    icon: <ShieldIcon className="h-6 w-6" />,
-    stats: [{
-      label: 'Success rate',
-      value: '92%'
-    }, {
-      label: 'Average refund',
-      value: '€3,200'
-    }],
-    demoLink: '/demo/tax-objection',
-    badgeText: 'Money Saver'
-  }, {
+            title: "Employment Law Compliance in Spain: What You Need to Know",
+            country: "Spain",
+            blog_content: "Spanish employment law is known for its strong worker protections. Understanding these regulations is crucial for any business planning to hire employees in Spain. This guide covers contracts, working hours, and employee rights...",
+            image_url: "https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+            created_at: "2024-01-05",
+            author: "HR Compliance Team",
+            category: "Employment Law",
+            read_time: 9
+          },
+          {
     id: 6,
-    title: 'Legal Document Generator',
-    description: 'Create legally binding contracts, NDAs, terms of service, and more without a lawyer. Our AI ensures compliance with Dutch and EU regulations.',
-    image: 'https://images.unsplash.com/photo-1589829085413-56de8ae18c73?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80',
-    category: 'Legal Automation',
-    icon: <FileTextIcon className="h-6 w-6" />,
-    stats: [{
-      label: 'Documents available',
-      value: '50+'
-    }, {
-      label: 'Time to generate',
-      value: '3 min'
-    }],
-    demoLink: '/demo/legal-documents',
-    badgeText: 'Essential'
-  }];
-  const roadmapItems = [{
-    id: 1,
-    title: 'House of Companies Payment Cards',
-    description: 'Virtual and physical payment cards linked directly to your business account with real-time expense tracking and categorization.',
-    timeline: 'Q2 2024',
-    icon: <CreditCardIcon className="h-6 w-6" />,
-    category: 'Financial Services',
-    progress: 80
-  }, {
-    id: 2,
-    title: 'Instant IBAN Issuance',
-    description: 'Get a dedicated Dutch IBAN for your business instantly upon registration, with full SEPA integration and multi-currency support.',
-    timeline: 'Q3 2024',
-    icon: <DollarSignIcon className="h-6 w-6" />,
-    category: 'Banking',
-    progress: 65
-  }, {
-    id: 3,
-    title: 'Crypto Tax Reporting',
-    description: 'Automated tax reporting for crypto assets and transactions, ensuring compliance with the latest Dutch and EU regulations.',
-    timeline: 'Q3 2024',
-    icon: <TrendingUpIcon className="h-6 w-6" />,
-    category: 'Crypto',
-    progress: 50
-  }, {
-    id: 4,
-    title: 'AI Business Advisor',
-    description: 'Personalized business insights and recommendations based on your financial data, market trends, and regulatory changes.',
-    timeline: 'Q4 2024',
-    icon: <LightbulbIcon className="h-6 w-6" />,
-    category: 'Artificial Intelligence',
-    progress: 35
-  }];
-  const testimonials = [{
-    id: 1,
-    quote: 'We saved over €15,000 in legal and accounting fees in our first year using House of Companies for our crypto fund setup.',
-    author: 'Alex Chen',
-    position: 'Founder, Quantum Capital',
-    image: 'https://randomuser.me/api/portraits/men/32.jpg',
-    rating: 5
-  }, {
-    id: 2,
-    quote: "The AI document analysis saved us countless hours reviewing contracts. It's like having a legal team on standby 24/7.",
-    author: 'Sarah Johnson',
-    position: 'Operations Director, TechGrowth BV',
-    image: 'https://randomuser.me/api/portraits/women/44.jpg',
-    rating: 5
-  }, {
-    id: 3,
-    quote: 'Setting up our Dutch branch for our Amazon business was surprisingly easy. The registration wizard handled everything.',
-    author: 'Michael Torres',
-    position: 'CEO, Global Retail Solutions',
-    image: 'https://randomuser.me/api/portraits/men/67.jpg',
-    rating: 4
-  }];
-  const caseStudies = [{
-    id: 1,
-    title: 'How QuantumPay Saved €25,000 in Setup Costs',
-    description: 'Learn how this fintech startup used our platform to establish their Dutch entity and regulatory compliance without traditional consultants.',
-    category: 'Fintech',
-    image: 'https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80'
-  }, {
-    id: 2,
-    title: 'Amazon Seller Expands to EU Market in 72 Hours',
-    description: 'See how an e-commerce business quickly established EU operations through our platform, enabling them to scale across Europe.',
-    category: 'E-commerce',
-    image: 'https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80'
-  }];
-  const renderFeatureShowcase = () => {
-    const feature = productUpdates[activeFeature];
-    return <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-900 to-[#1E1B3F] border border-indigo-500/30 shadow-xl">
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1639322537504-6427a16b0a28?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80')] opacity-10 bg-cover bg-center"></div>
-        <div className="relative grid md:grid-cols-2 gap-6 p-6">
-          <div className="space-y-6">
-            <div className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-indigo-500/20 text-indigo-300">
-              {feature.icon}
-              <span className="ml-2">{feature.category}</span>
-            </div>
-            <h3 className="text-2xl font-bold text-white">{feature.title}</h3>
-            <p className="text-indigo-200/80">{feature.description}</p>
-            <div className="grid grid-cols-2 gap-4">
-              {feature.stats.map((stat, index) => <div key={index} className="bg-indigo-900/50 rounded-lg p-3 border border-indigo-500/20">
-                  <p className="text-indigo-300 text-sm">{stat.label}</p>
-                  <p className="text-2xl font-bold text-white">{stat.value}</p>
-                </div>)}
-            </div>
-            <div className="pt-4">
-              <Link to={feature.demoLink} className="inline-flex items-center px-4 py-2 bg-[#EA3A70] text-white rounded-lg hover:bg-[#EA3A70]/90 transition-colors">
-                <PlayIcon className="h-4 w-4 mr-2" />
-                Watch Demo
-              </Link>
-            </div>
-          </div>
-          <div className="relative">
-            <div className="aspect-video rounded-lg overflow-hidden shadow-lg border border-indigo-500/30 bg-black/20 backdrop-blur-sm">
-              <img src={feature.image} alt={feature.title} className="w-full h-full object-cover" />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <button className="p-3 bg-[#EA3A70] rounded-full shadow-lg hover:bg-[#EA3A70]/90 transition-transform hover:scale-110">
-                  <PlayIcon className="h-6 w-6 text-white" />
-                </button>
-              </div>
-            </div>
-            <div className="flex space-x-2 mt-4 overflow-x-auto pb-2 scrollbar-thin scrollbar-thumb-indigo-700 scrollbar-track-indigo-900">
-              {productUpdates.map((item, index) => <button key={index} onClick={() => setActiveFeature(index)} className={`flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden border-2 transition-all ${activeFeature === index ? 'border-[#EA3A70] scale-105 shadow-lg' : 'border-indigo-500/30 opacity-60'}`}>
-                  <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
-                </button>)}
-            </div>
-          </div>
-        </div>
-      </div>;
+            title: "Digital Nomad Visa Programs Across Europe",
+            country: "Europe",
+            blog_content: "The rise of remote work has led to the emergence of digital nomad visa programs across Europe. This comprehensive overview covers the requirements, benefits, and application processes for various countries...",
+            image_url: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80",
+            created_at: "2024-01-03",
+            author: "Immigration Team",
+            category: "Immigration",
+            read_time: 12
+          }
+        ];
+
+        setBlogPosts(mockData);
+        setFilteredPosts(mockData);
+        setLoading(false);
+      } catch (error) {
+        console.error('Error fetching blog posts:', error);
+        setLoading(false);
+      }
+    };
+
+    fetchBlogPosts();
+  }, []);
+
+  // Filter posts based on search term and filters
+  useEffect(() => {
+    let filtered = blogPosts;
+
+    // Filter by search term
+    if (searchTerm) {
+      filtered = filtered.filter(post =>
+        post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        post.blog_content.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        post.country.toLowerCase().includes(searchTerm.toLowerCase())
+      );
+    }
+
+    // Filter by country
+    if (selectedCountry !== 'all') {
+      filtered = filtered.filter(post => post.country === selectedCountry);
+    }
+
+    // Filter by category
+    if (selectedCategory !== 'all') {
+      filtered = filtered.filter(post => post.category === selectedCategory);
+    }
+
+    setFilteredPosts(filtered);
+  }, [blogPosts, searchTerm, selectedCountry, selectedCategory]);
+
+  // Get unique countries and categories for filters
+  const countries = ['all', ...Array.from(new Set(blogPosts.map(post => post.country)))];
+  const categories = ['all', ...Array.from(new Set(blogPosts.map(post => post.category).filter(Boolean)))];
+
+  const truncateContent = (content: string, maxLength: number = 150) => {
+    if (content.length <= maxLength) return content;
+    return content.substring(0, maxLength) + '...';
   };
-  return <div className="min-h-screen bg-[#0A0826] text-white">
-      <div className="relative overflow-hidden bg-gradient-to-b from-[#1E1B3F] to-[#0A0826]">
-        <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1639322537504-6427a16b0a28?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80')] opacity-10 bg-cover bg-center mix-blend-overlay"></div>
-          <div className="absolute inset-0 bg-gradient-to-r from-[#0A0826] via-transparent to-transparent"></div>
+
+  const formatDate = (dateString: string) => {
+    return new Date(dateString).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    });
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-[#0F0B1F] flex items-center justify-center">
+        <div className="text-white text-lg">Loading blog posts...</div>
         </div>
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="max-w-3xl">
-              <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white to-indigo-200">
-                Discover the Future of Business Administration
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-[#0F0B1F]">
+      <Header />
+      
+      {/* Hero Section */}
+      <section className="relative py-20 px-4">
+        <div className="max-w-7xl mx-auto text-center">
+          <div className="mb-8">
+            <BookOpenIcon className="h-16 w-16 text-[#EA3A70] mx-auto mb-6" />
+            <h1 className="text-5xl font-bold text-white mb-6">
+              Business Insights & Guides
               </h1>
-              <p className="text-xl text-indigo-200/80 mb-8">
-                Explore our innovative AI-powered solutions that are
-                transforming how businesses handle compliance, finance, and
-                legal matters.
-              </p>
-              <div className="flex flex-wrap gap-4">
-                <button className="px-6 py-3 bg-[#EA3A70] text-white rounded-lg hover:bg-[#EA3A70]/90 transition-colors flex items-center">
-                  <SparklesIcon className="h-5 w-5 mr-2" />
-                  Explore Features
-                </button>
-                <button className="px-6 py-3 bg-indigo-900/50 text-white rounded-lg border border-indigo-500/30 hover:bg-indigo-800/50 transition-colors flex items-center">
-                  <CalendarIcon className="h-5 w-5 mr-2" />
-                  Book a Demo
-                </button>
+            <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+              Discover expert insights, practical guides, and the latest updates on business formation, 
+              compliance, and growth strategies across Europe.
+            </p>
+              </div>
+
+          {/* Search and Filters */}
+          <div className="max-w-4xl mx-auto space-y-6">
+            {/* Search Bar */}
+            <div className="relative">
+              <SearchIcon className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 h-5 w-5" />
+              <input
+                type="text"
+                placeholder="Search articles, countries, or topics..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="w-full pl-12 pr-4 py-4 bg-[#1B1537] border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-[#EA3A70] transition-colors"
+              />
+            </div>
+
+            {/* Filter Buttons */}
+            <div className="flex flex-wrap gap-4 justify-center">
+              {/* Country Filter */}
+              <div className="relative">
+                <FilterIcon className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+                <select
+                  value={selectedCountry}
+                  onChange={(e) => setSelectedCountry(e.target.value)}
+                  className="pl-10 pr-8 py-2 bg-[#1B1537] border border-gray-600 rounded-lg text-white focus:outline-none focus:border-[#EA3A70] transition-colors"
+                >
+                  {countries.map(country => (
+                    <option key={country} value={country}>
+                      {country === 'all' ? 'All Countries' : country}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Category Filter */}
+              <div className="relative">
+                <TagIcon className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+                <select
+                  value={selectedCategory}
+                  onChange={(e) => setSelectedCategory(e.target.value)}
+                  className="pl-10 pr-8 py-2 bg-[#1B1537] border border-gray-600 rounded-lg text-white focus:outline-none focus:border-[#EA3A70] transition-colors"
+                >
+                  {categories.map(category => (
+                    <option key={category} value={category}>
+                      {category === 'all' ? 'All Categories' : category}
+                    </option>
+                  ))}
+                </select>
               </div>
             </div>
-            {/* Welcome Video Section */}
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-indigo-500/30 bg-indigo-900/20 backdrop-blur-sm">
-              <div className="aspect-video w-full">
-                <iframe className="absolute inset-0 w-full h-full" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Welcome to House of Companies Portal" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen></iframe>
-              </div>
-              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[#0A0826] to-transparent py-4 px-6">
-                <p className="text-white text-sm font-medium">
-                  Watch our welcome video to learn how our portal can transform
-                  your business operations
-                </p>
-              </div>
-            </div>
           </div>
         </div>
+      </section>
+
+      {/* Blog Posts Grid */}
+      <section className="py-16 px-4">
+        <div className="max-w-7xl mx-auto">
+          {filteredPosts.length === 0 ? (
+            <div className="text-center py-20">
+              <BookOpenIcon className="h-16 w-16 text-gray-500 mx-auto mb-4" />
+              <h3 className="text-2xl font-bold text-white mb-2">No articles found</h3>
+              <p className="text-gray-400">Try adjusting your search terms or filters</p>
       </div>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="flex items-center justify-between mb-10">
-          <div>
-            <h2 className="text-3xl font-bold text-white flex items-center">
-              <RocketIcon className="h-7 w-7 text-[#EA3A70] mr-3" />
-              Latest Product Updates
-            </h2>
-            <p className="text-indigo-300 mt-2">
-              Cutting-edge features that save you time and money
-            </p>
-          </div>
-          <div className="flex space-x-2">
-            <button onClick={() => setActiveTab('all')} className={`px-4 py-2 rounded-lg text-sm ${activeTab === 'all' ? 'bg-indigo-800/80 text-white' : 'bg-indigo-900/30 text-indigo-300 hover:bg-indigo-800/50'}`}>
-              All
-            </button>
-            <button onClick={() => setActiveTab('ai')} className={`px-4 py-2 rounded-lg text-sm ${activeTab === 'ai' ? 'bg-indigo-800/80 text-white' : 'bg-indigo-900/30 text-indigo-300 hover:bg-indigo-800/50'}`}>
-              AI Tools
-            </button>
-            <button onClick={() => setActiveTab('legal')} className={`px-4 py-2 rounded-lg text-sm ${activeTab === 'legal' ? 'bg-indigo-800/80 text-white' : 'bg-indigo-900/30 text-indigo-300 hover:bg-indigo-800/50'}`}>
-              Legal
-            </button>
-          </div>
-        </div>
-        {renderFeatureShowcase()}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
-          {productUpdates.map((update, index) => <div key={index} className="group bg-[#1E1B3F] rounded-xl p-6 border border-indigo-500/30 hover:border-[#EA3A70]/50 transition-all hover:shadow-lg hover:shadow-[#EA3A70]/5 relative overflow-hidden">
-              {update.badgeText && <div className="absolute top-4 right-4 bg-[#EA3A70] text-white text-xs font-bold px-2 py-1 rounded-full">
-                  {update.badgeText}
-                </div>}
-              <div className="text-[#EA3A70] mb-4">{update.icon}</div>
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-900/50 text-indigo-300 mb-3">
-                {update.category}
-              </span>
-              <h3 className="text-lg font-bold text-white mb-2 group-hover:text-[#EA3A70] transition-colors">
-                {update.title}
-              </h3>
-              <p className="text-indigo-200/70 text-sm mb-4 line-clamp-2">
-                {update.description}
-              </p>
-              <div className="flex justify-between items-center mt-auto pt-2">
-                <div className="flex items-center text-indigo-300 text-sm">
-                  <EyeIcon className="h-4 w-4 mr-1" />
-                  <span>Learn more</span>
-                </div>
-                <button onClick={() => setActiveFeature(index)} className="p-2 rounded-full bg-indigo-800/50 text-white hover:bg-[#EA3A70] transition-colors">
-                  <ArrowRightIcon className="h-4 w-4" />
-                </button>
-              </div>
-            </div>)}
-        </div>
-      </div>
-      <div className="bg-gradient-to-b from-[#0A0826] to-[#1E1B3F]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-white flex items-center justify-center">
-              <ZapIcon className="h-7 w-7 text-[#EA3A70] mr-3" />
-              Product Roadmap
-            </h2>
-            <p className="text-indigo-300 mt-2 max-w-2xl mx-auto">
-              Exciting new features coming soon to the House of Companies
-              platform
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {roadmapItems.map((item, index) => <div key={index} className="bg-[#1E1B3F]/70 backdrop-blur-sm rounded-xl p-6 border border-indigo-500/30 hover:border-[#EA3A70]/50 transition-all relative overflow-hidden group">
-                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-indigo-500/30 to-indigo-500/10">
-                  <div className="h-full bg-gradient-to-r from-[#EA3A70] to-indigo-500" style={{
-                width: `${item.progress}%`
-              }}></div>
-                </div>
-                <div className="flex items-center justify-between mb-4">
-                  <div className="p-2.5 rounded-lg bg-indigo-900/50 text-[#EA3A70] border border-indigo-500/30">
-                    {item.icon}
-                  </div>
-                  <span className="text-xs font-medium px-2.5 py-1 rounded-full bg-indigo-900/50 text-indigo-300 border border-indigo-500/30">
-                    {item.timeline}
+          ) : (
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {filteredPosts.map((post) => (
+                <article key={post.id} className="bg-[#1B1537] rounded-xl overflow-hidden border border-gray-700 hover:border-[#EA3A70] transition-all duration-300 hover:shadow-2xl hover:shadow-[#EA3A70]/20">
+                  {/* Image */}
+                  <div className="relative h-48 overflow-hidden">
+                    <img
+                      src={post.image_url}
+                      alt={post.title}
+                      className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+                    />
+                    <div className="absolute top-4 left-4">
+                      <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#EA3A70] text-white">
+                        <MapPinIcon className="h-3 w-3 mr-1" />
+                        {post.country}
                   </span>
                 </div>
-                <h3 className="text-lg font-bold text-white mb-2 group-hover:text-[#EA3A70] transition-colors">
-                  {item.title}
-                </h3>
-                <p className="text-indigo-200/70 text-sm">{item.description}</p>
-                <div className="mt-4 pt-4 border-t border-indigo-500/20">
-                  <div className="flex justify-between items-center">
-                    <span className="text-xs text-indigo-300">
-                      Development progress
-                    </span>
-                    <span className="text-xs font-medium text-white">
-                      {item.progress}%
-                    </span>
                   </div>
+
+                  {/* Content */}
+                  <div className="p-6">
+                    {/* Meta Information */}
+                    <div className="flex items-center justify-between text-sm text-gray-400 mb-4">
+                      <div className="flex items-center">
+                        <CalendarIcon className="h-4 w-4 mr-1" />
+                        {post.created_at && formatDate(post.created_at)}
                 </div>
-              </div>)}
-          </div>
-          <div className="mt-12 text-center">
-            <button className="px-6 py-3 bg-indigo-900/50 text-white rounded-lg border border-indigo-500/30 hover:bg-indigo-800/50 transition-colors inline-flex items-center">
-              <CalendarIcon className="h-5 w-5 mr-2" />
-              View Full Roadmap
-            </button>
+                      <div className="flex items-center">
+                        <ClockIcon className="h-4 w-4 mr-1" />
+                        {post.read_time} min read
           </div>
         </div>
-      </div>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-white flex items-center justify-center">
-            <HeartIcon className="h-7 w-7 text-[#EA3A70] mr-3" />
-            What Our Clients Say
-          </h2>
-          <p className="text-indigo-300 mt-2 max-w-2xl mx-auto">
-            Real experiences from businesses using our platform
-          </p>
+
+                    {/* Title */}
+                    <h3 className="text-xl font-bold text-white mb-3 line-clamp-2">
+                      {post.title}
+                    </h3>
+
+                    {/* Content Preview */}
+                    <p className="text-gray-300 mb-4 line-clamp-3">
+                      {truncateContent(post.blog_content)}
+                    </p>
+
+                    {/* Author and Category */}
+                    <div className="flex items-center justify-between mb-6">
+                      <div className="flex items-center text-sm text-gray-400">
+                        <UserIcon className="h-4 w-4 mr-1" />
+                        {post.author}
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {testimonials.map((testimonial, index) => <div key={index} className="bg-gradient-to-br from-indigo-900/50 to-[#1E1B3F]/70 rounded-xl p-6 border border-indigo-500/30 relative">
-              <div className="absolute top-6 right-6 flex">
-                {[...Array(testimonial.rating)].map((_, i) => <StarIcon key={i} className="h-4 w-4 text-[#EA3A70]" />)}
+                      {post.category && (
+                        <span className="inline-flex items-center px-2 py-1 rounded text-xs font-medium bg-gray-700 text-gray-300">
+                          {post.category}
+                        </span>
+                      )}
               </div>
-              <div className="flex items-center mb-6">
-                <img src={testimonial.image} alt={testimonial.author} className="h-12 w-12 rounded-full border-2 border-indigo-500/30" />
-                <div className="ml-4">
-                  <h4 className="text-white font-medium">
-                    {testimonial.author}
-                  </h4>
-                  <p className="text-indigo-300 text-sm">
-                    {testimonial.position}
-                  </p>
-                </div>
-              </div>
-              <p className="text-indigo-100 italic mb-4">
-                "{testimonial.quote}"
-              </p>
-              <div className="text-[#EA3A70] flex items-center text-sm font-medium">
-                <ThumbsUpIcon className="h-4 w-4 mr-2" />
-                Verified Client
-              </div>
-            </div>)}
-        </div>
-      </div>
-      <div className="bg-[#1E1B3F]/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="flex items-center justify-between mb-10">
-            <div>
-              <h2 className="text-3xl font-bold text-white flex items-center">
-                <BookOpenIcon className="h-7 w-7 text-[#EA3A70] mr-3" />
-                Case Studies
-              </h2>
-              <p className="text-indigo-300 mt-2">
-                Success stories from businesses like yours
-              </p>
-            </div>
-            <Link to="/case-studies" className="px-4 py-2 bg-indigo-900/50 text-white rounded-lg border border-indigo-500/30 hover:bg-indigo-800/50 transition-colors inline-flex items-center">
-              View All
+
+                    {/* Read More Button */}
+                    <Link
+                      to={`/blog/${post.id}`}
+                      className="inline-flex items-center text-[#EA3A70] hover:text-[#EA3A70]/80 font-medium transition-colors"
+                    >
+                      Read More
               <ArrowRightIcon className="h-4 w-4 ml-2" />
             </Link>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {caseStudies.map((study, index) => <div key={index} className="group relative overflow-hidden rounded-xl border border-indigo-500/30 hover:border-[#EA3A70]/50 transition-all">
-                <div className="absolute inset-0">
-                  <img src={study.image} alt={study.title} className="w-full h-full object-cover transition-transform group-hover:scale-105" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A0826] via-[#0A0826]/80 to-transparent"></div>
+                </article>
+              ))}
                 </div>
-                <div className="relative p-8 flex flex-col h-full min-h-[320px] justify-end">
-                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-900/50 text-indigo-300 mb-3 w-fit">
-                    {study.category}
-                  </span>
-                  <h3 className="text-xl font-bold text-white mb-3 group-hover:text-[#EA3A70] transition-colors">
-                    {study.title}
-                  </h3>
-                  <p className="text-indigo-200/80 mb-6">{study.description}</p>
-                  <Link to={`/case-studies/${study.id}`} className="inline-flex items-center text-[#EA3A70] font-medium group-hover:underline">
-                    Read Case Study
-                    <ArrowRightIcon className="h-4 w-4 ml-2 transition-transform group-hover:translate-x-1" />
-                  </Link>
-                </div>
-              </div>)}
-          </div>
+          )}
         </div>
-      </div>
-      <div className="relative overflow-hidden bg-gradient-to-b from-[#1E1B3F] to-[#0A0826]">
-        <div className="absolute inset-0">
-          <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&q=80')] opacity-10 bg-cover bg-center mix-blend-overlay"></div>
-        </div>
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center">
-          <h2 className="text-3xl font-bold text-white mb-6">
-            Ready to transform your business administration?
+      </section>
+
+      {/* Newsletter Section */}
+      <section className="py-20 px-4 bg-gradient-to-r from-[#1B1537] to-[#2A1F4F]">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-3xl font-bold text-white mb-4">
+            Stay Updated with Latest Insights
           </h2>
-          <p className="text-xl text-indigo-200/80 mb-8 max-w-3xl mx-auto">
-            Join thousands of forward-thinking businesses that are saving time
-            and money with our innovative platform.
+          <p className="text-gray-300 mb-8">
+            Get the latest business insights, regulatory updates, and expert advice delivered to your inbox.
           </p>
-          <div className="flex flex-wrap gap-4 justify-center">
-            <button className="px-8 py-4 bg-[#EA3A70] text-white rounded-lg hover:bg-[#EA3A70]/90 transition-colors text-lg font-medium">
-              Get Started
-            </button>
-            <button className="px-8 py-4 bg-indigo-900/50 text-white rounded-lg border border-indigo-500/30 hover:bg-indigo-800/50 transition-colors text-lg font-medium">
-              Schedule Demo
+          <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+            <input
+              type="email"
+              placeholder="Enter your email"
+              className="flex-1 px-4 py-3 bg-[#0F0B1F] border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-[#EA3A70]"
+            />
+            <button className="px-6 py-3 bg-[#EA3A70] text-white rounded-lg hover:bg-[#EA3A70]/90 transition-colors font-medium">
+              Subscribe
             </button>
           </div>
         </div>
+      </section>
+
+      <Footer />
       </div>
-    </div>;
+  );
 }

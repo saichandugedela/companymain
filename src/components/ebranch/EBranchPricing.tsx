@@ -1,53 +1,40 @@
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import { CheckIcon, ArrowRightIcon, ShieldIcon, GlobeIcon } from 'lucide-react'
-import { countries } from '../../constants/countries'
 export function EBranchPricing() {
-  const [selectedCountry, setSelectedCountry] = useState('nl')
-  const [billingCycle, setBillingCycle] = useState('monthly')
-  // Load selected country from localStorage on initial load
-  useEffect(() => {
-    const savedCountry = localStorage.getItem('preferredCountry')
-    if (savedCountry && countries[savedCountry]) {
-      setSelectedCountry(savedCountry)
-    }
-  }, [])
-  // Get country name based on code
-  const getCountryName = (code) => countries[code] || 'European'
   const features = [
-    'Complete company or branch registration',
-    'Prestigious business address',
-    'Mail handling and forwarding',
-    'VAT registration and compliance',
-    'Corporate secretary services',
-    'Digital document management',
-    'AI-powered compliance monitoring',
-    'Automated accounting system',
-    'Tax filing assistance',
-    'Business banking support',
-    'Dedicated account manager',
-    '24/7 phone answering service',
-    'Access to legal templates',
-    'Digital dashboard access',
-    'Mobile app access',
+    'Company Formation',
+    'Business Address',
+    'Mail Management',
+    'Document Processing',
+    'Tax Compliance',
+    'Corporate Governance',
+    'Financial Management',
+    'Legal Document Generation',
+    'Marketing Support',
+    'Multi-jurisdictional Capabilities',
+    'Unlimited Users',
+    'Mobile App Access',
+    'Continuous Updates',
+    'Technical Support',
   ]
   const addons = [
     {
-      name: 'Employee Management',
-      description: 'Payroll, contracts, and HR compliance',
-      price: 25,
-      unit: 'per employee/month',
-    },
-    {
-      name: 'Advanced Accounting',
-      description: 'Full-service bookkeeping and financial reporting',
+      name: 'Expert Human Review',
+      description: 'For complex situations requiring specialist oversight',
       price: 299,
-      unit: 'per month',
+      unit: 'per instance',
     },
     {
-      name: 'Legal Support',
-      description: 'Dedicated legal assistance for your business',
+      name: 'Specialist Consultation',
+      description: 'Direct access to domain experts for custom advice',
       price: 199,
-      unit: 'per month',
+      unit: 'per hour',
+    },
+    {
+      name: 'Custom Implementation',
+      description: 'Tailored solutions for unique business requirements',
+      price: null,
+      unit: 'Quoted per requirements',
     },
   ]
   return (
@@ -59,62 +46,40 @@ export function EBranchPricing() {
             <span>All-Inclusive Package</span>
           </div>
           <h2 className="text-3xl font-bold text-white mb-4">
-            One Simple Plan for Your {getCountryName(selectedCountry)} Business
+            One Platform, One Price
           </h2>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto">
             Everything you need to establish and manage your business operations
             in one subscription
           </p>
-          <div className="flex justify-center mt-8 mb-12">
-            <div className="inline-flex items-center bg-[#1B1537] rounded-lg p-1 border border-[#2D2755]">
-              <button
-                onClick={() => setBillingCycle('monthly')}
-                className={`px-4 py-2 rounded-md text-sm font-medium ${billingCycle === 'monthly' ? 'bg-[#EA3A70] text-white' : 'text-gray-300 hover:text-white'}`}
-              >
-                Monthly
-              </button>
-              <button
-                onClick={() => setBillingCycle('annual')}
-                className={`px-4 py-2 rounded-md text-sm font-medium ${billingCycle === 'annual' ? 'bg-[#EA3A70] text-white' : 'text-gray-300 hover:text-white'}`}
-              >
-                Annual (Save 10%)
-              </button>
-            </div>
-          </div>
         </div>
         <div className="max-w-4xl mx-auto">
           <div className="bg-[#1B1537]/80 backdrop-blur-sm rounded-2xl border border-[#EA3A70]/30 overflow-hidden shadow-xl shadow-[#0F0B1F]/50">
             <div className="p-8 text-center">
               <div className="inline-flex items-center mb-4">
                 <GlobeIcon className="h-5 w-5 text-[#EA3A70] mr-2" />
-                <span className="text-white font-medium">
-                  {getCountryName(selectedCountry)} eBranch
-                </span>
+                <span className="text-white font-medium">eBranch Platform</span>
               </div>
               <h3 className="text-3xl font-bold text-white mb-2">
-                All-Inclusive Plan
+                Your complete European business operations system
               </h3>
-              <p className="text-gray-300 mb-6">
-                Complete business management solution
-              </p>
-              <div className="flex items-baseline justify-center mb-8">
-                <span className="text-5xl font-bold text-white">
-                  {billingCycle === 'monthly' ? '€499' : '€449'}
-                </span>
+              <div className="flex items-baseline justify-center mb-4">
+                <span className="text-5xl font-bold text-white">€199</span>
                 <span className="text-gray-300 ml-2">/ month</span>
               </div>
-              {billingCycle === 'annual' && (
-                <div className="bg-[#EA3A70]/10 text-[#EA3A70] rounded-lg py-2 px-4 inline-block mb-6">
-                  Save €600 with annual billing
-                </div>
-              )}
+              <p className="text-[#EA3A70] mb-8">
+                All solutions included, price locked for 5 years
+              </p>
               <button className="w-full px-6 py-4 bg-[#EA3A70] text-white rounded-lg hover:bg-[#EA3A70]/90 transition-colors font-medium shadow-md shadow-[#EA3A70]/20 flex items-center justify-center">
                 Get Started
                 <ArrowRightIcon className="h-5 w-5 ml-2" />
               </button>
               <div className="mt-4 flex items-center justify-center text-gray-400 text-sm">
                 <ShieldIcon className="h-4 w-4 mr-1" />
-                <span>30-day satisfaction guarantee</span>
+                <span>
+                  Our platform works across all European jurisdictions with no
+                  additional cross-border fees
+                </span>
               </div>
             </div>
             <div className="border-t border-[#2D2755] p-8">
@@ -133,7 +98,7 @@ export function EBranchPricing() {
               </div>
               <div className="mt-8 pt-8 border-t border-[#2D2755]">
                 <h4 className="text-lg font-medium text-white mb-4">
-                  Optional Add-ons
+                  Optional Services (Only When Needed):
                 </h4>
                 <div className="space-y-4">
                   {addons.map((addon, index) => (
@@ -148,12 +113,20 @@ export function EBranchPricing() {
                         </p>
                       </div>
                       <div className="flex items-baseline">
-                        <span className="text-xl font-bold text-white">
-                          €{addon.price}
-                        </span>
-                        <span className="text-gray-400 text-xs ml-1">
-                          {addon.unit}
-                        </span>
+                        {addon.price ? (
+                          <>
+                            <span className="text-xl font-bold text-white">
+                              €{addon.price}
+                            </span>
+                            <span className="text-gray-400 text-xs ml-1">
+                              {addon.unit}
+                            </span>
+                          </>
+                        ) : (
+                          <span className="text-gray-400 text-sm">
+                            {addon.unit}
+                          </span>
+                        )}
                       </div>
                     </div>
                   ))}
@@ -161,15 +134,8 @@ export function EBranchPricing() {
               </div>
             </div>
           </div>
-          <div className="mt-8 text-center">
-            <p className="text-gray-400 text-sm">
-              Prices shown are for {getCountryName(selectedCountry)}. Pricing
-              may vary slightly for other EU countries.
-            </p>
-          </div>
         </div>
       </div>
     </section>
   )
 }
-export default EBranchPricing;
