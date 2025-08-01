@@ -93,7 +93,7 @@ const teamMembers = [
     name: 'Anne Vermeulen',
     role: 'Co-Founder & COO',
     email: 'anne@houseofcompanies.io',
-    image: '/images/team/anne.jpg',
+    image: null,
     country: '🇳🇱',
   },
   {
@@ -359,10 +359,14 @@ function TeamSection({ members }) {
               className="p-6 bg-[#2A2238] rounded-lg shadow-md"
               variants={fadeInUp}
             >
-              <div className="flex flex-col items-center">
-                <div className="w-24 h-24 rounded-full overflow-hidden mb-4">
-                  <img src={member.image} alt={member.name} className="w-full h-full object-cover" />
-                </div>
+                             <div className="flex flex-col items-center">
+                 <div className="w-24 h-24 rounded-full overflow-hidden mb-4 bg-[#EA3A70]/20 flex items-center justify-center">
+                   {member.image ? (
+                     <img src={member.image} alt={member.name} className="w-full h-full object-cover" />
+                   ) : (
+                     <UsersIcon className="w-12 h-12 text-[#EA3A70]" />
+                   )}
+                 </div>
                 <h3 className="text-xl font-semibold text-white">
                   {member.name}
                 </h3>

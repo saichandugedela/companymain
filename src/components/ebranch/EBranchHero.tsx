@@ -178,28 +178,7 @@ export function EBranchHero() {
                   <p className="text-white text-xs">Launch Time</p>
                 </div>
               </motion.div>
-              <motion.div
-                className="absolute -bottom-6 -left-6 bg-[#1B1537]/80 backdrop-blur-lg rounded-xl p-4 border border-[#2D2755] shadow-xl max-w-xs"
-                animate={{
-                  y: [0, 10, 0],
-                }}
-                transition={{
-                  duration: 4,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                  delay: 0.5,
-                }}
-              >
-                <div className="flex items-center mb-2">
-                  <div className="p-2 rounded-full bg-[#EA3A70]/20 mr-3">
-                    <RocketIcon className="h-5 w-5 text-[#EA3A70]" />
-                  </div>
-                  <p className="text-white font-medium">From €199/month</p>
-                </div>
-                <p className="text-gray-300 text-sm">
-                  All-inclusive subscription with no hidden fees
-                </p>
-              </motion.div>
+
             </motion.div>
           </div>
         </motion.div>

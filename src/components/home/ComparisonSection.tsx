@@ -60,7 +60,7 @@ export function ComparisonSection() {
     if (countryComplexity.complex.includes(code)) return 'Complex';
     return 'Medium';
   };
-  // Country-specific data
+  // Country-specific data with updated pricing
   const countryData = {
     nl: {
       registrationTime: '48 hours',
@@ -68,7 +68,10 @@ export function ComparisonSection() {
       corporateTax: '15-25.8%',
       bankingDifficulty: 'Easy',
       remoteManagement: 'Fully remote',
-      monthlyFees: '€499'
+      monthlyFees: '€199',
+      branchRegistration: '€80',
+      companyFormation: '€799',
+      vatRegistration: '€0'
     },
     de: {
       registrationTime: '2-3 weeks',
@@ -76,7 +79,10 @@ export function ComparisonSection() {
       corporateTax: '15-30%',
       bankingDifficulty: 'Medium',
       remoteManagement: 'Partially remote',
-      monthlyFees: '€599'
+      monthlyFees: '€199',
+      branchRegistration: '€899',
+      companyFormation: '€1,500',
+      vatRegistration: '€350'
     },
     fr: {
       registrationTime: '2-4 weeks',
@@ -84,7 +90,10 @@ export function ComparisonSection() {
       corporateTax: '25%',
       bankingDifficulty: 'Medium',
       remoteManagement: 'Partially remote',
-      monthlyFees: '€599'
+      monthlyFees: '€199',
+      branchRegistration: '€1,850',
+      companyFormation: '€2,500',
+      vatRegistration: '€630'
     },
     es: {
       registrationTime: '3-5 weeks',
@@ -92,7 +101,10 @@ export function ComparisonSection() {
       corporateTax: '25%',
       bankingDifficulty: 'Medium',
       remoteManagement: 'Partially remote',
-      monthlyFees: '€549'
+      monthlyFees: '€199',
+      branchRegistration: '€1,050',
+      companyFormation: '€2,500',
+      vatRegistration: '€600'
     },
     ie: {
       registrationTime: '1-2 weeks',
@@ -100,7 +112,76 @@ export function ComparisonSection() {
       corporateTax: '12.5%',
       bankingDifficulty: 'Easy',
       remoteManagement: 'Fully remote',
-      monthlyFees: '€549'
+      monthlyFees: '€199',
+      branchRegistration: '€800',
+      companyFormation: '€1,200',
+      vatRegistration: '€300'
+    },
+    it: {
+      registrationTime: '3-4 weeks',
+      monthlyTaxes: 'Quarterly VAT returns',
+      corporateTax: '24%',
+      bankingDifficulty: 'Medium',
+      remoteManagement: 'Partially remote',
+      monthlyFees: '€199',
+      branchRegistration: '€1,300',
+      companyFormation: '€2,800',
+      vatRegistration: '€850'
+    },
+    at: {
+      registrationTime: '3-4 weeks',
+      monthlyTaxes: 'Monthly VAT returns',
+      corporateTax: '25%',
+      bankingDifficulty: 'Medium',
+      remoteManagement: 'Partially remote',
+      monthlyFees: '€199',
+      branchRegistration: '€1,728',
+      companyFormation: '€2,200',
+      vatRegistration: '€500'
+    },
+    pl: {
+      registrationTime: '2-3 weeks',
+      monthlyTaxes: 'Monthly VAT returns',
+      corporateTax: '19%',
+      bankingDifficulty: 'Medium',
+      remoteManagement: 'Partially remote',
+      monthlyFees: '€199',
+      branchRegistration: '€600',
+      companyFormation: '€1,200',
+      vatRegistration: '€400'
+    },
+    ee: {
+      registrationTime: '24 hours',
+      monthlyTaxes: 'Monthly VAT returns',
+      corporateTax: '20%',
+      bankingDifficulty: 'Easy',
+      remoteManagement: 'Fully remote',
+      monthlyFees: '€199',
+      branchRegistration: '€190',
+      companyFormation: '€265',
+      vatRegistration: '€550'
+    },
+    bg: {
+      registrationTime: '2-3 weeks',
+      monthlyTaxes: 'Monthly VAT returns',
+      corporateTax: '10%',
+      bankingDifficulty: 'Medium',
+      remoteManagement: 'Partially remote',
+      monthlyFees: '€199',
+      branchRegistration: '€500',
+      companyFormation: '€650',
+      vatRegistration: '€300'
+    },
+    hu: {
+      registrationTime: '2-3 weeks',
+      monthlyTaxes: 'Monthly VAT returns',
+      corporateTax: '9%',
+      bankingDifficulty: 'Medium',
+      remoteManagement: 'Partially remote',
+      monthlyFees: '€199',
+      branchRegistration: '€700',
+      companyFormation: '€1,500',
+      vatRegistration: '€600'
     }
   };
   // Default data for countries without specific data
@@ -110,7 +191,10 @@ export function ComparisonSection() {
     corporateTax: 'Varies by country',
     bankingDifficulty: 'Medium',
     remoteManagement: 'Partially remote',
-    monthlyFees: '€599'
+    monthlyFees: '€199',
+    branchRegistration: '€800',
+    companyFormation: '€1,500',
+    vatRegistration: '€400'
   };
   // Get data for selected country
   const getCountrySpecificData = code => {

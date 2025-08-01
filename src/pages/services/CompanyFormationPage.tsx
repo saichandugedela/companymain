@@ -1180,7 +1180,29 @@ export function CompanyFormationPage() {
                               Registration Fee
                             </span>
                             <span className="text-white font-medium">
-                              {companyType === 'branch' ? selectedCountry === 'netherlands' ? '€895' : selectedCountry === 'germany' ? '€1,295' : selectedCountry === 'france' ? '€1,195' : '€1,495' : selectedCountry === 'netherlands' ? '€1,495' : selectedCountry === 'germany' ? '€1,995' : selectedCountry === 'france' ? '€1,795' : '€2,195'}
+                              {companyType === 'branch' ? 
+                                selectedCountry === 'netherlands' ? '€80' : 
+                                selectedCountry === 'germany' ? '€899' : 
+                                selectedCountry === 'france' ? '€1,850' : 
+                                selectedCountry === 'spain' ? '€1,050' : 
+                                selectedCountry === 'italy' ? '€1,300' : 
+                                selectedCountry === 'austria' ? '€1,728' : 
+                                selectedCountry === 'poland' ? '€600' : 
+                                selectedCountry === 'estonia' ? '€190' : 
+                                selectedCountry === 'bulgaria' ? '€500' : 
+                                selectedCountry === 'hungary' ? '€700' : '€800'
+                              : 
+                                selectedCountry === 'netherlands' ? '€799' : 
+                                selectedCountry === 'germany' ? '€1,500' : 
+                                selectedCountry === 'france' ? '€2,500' : 
+                                selectedCountry === 'spain' ? '€2,500' : 
+                                selectedCountry === 'italy' ? '€2,800' : 
+                                selectedCountry === 'austria' ? '€2,200' : 
+                                selectedCountry === 'poland' ? '€1,200' : 
+                                selectedCountry === 'estonia' ? '€265' : 
+                                selectedCountry === 'bulgaria' ? '€650' : 
+                                selectedCountry === 'hungary' ? '€1,500' : '€1,500'
+                              }
                             </span>
                           </div>
                           <div className="flex justify-between py-2 border-b border-[#2D2755]">
@@ -1188,7 +1210,29 @@ export function CompanyFormationPage() {
                               Government Fees
                             </span>
                             <span className="text-white font-medium">
-                              {companyType === 'branch' ? '€150' : selectedCountry === 'germany' ? '€400' : '€250'}
+                              {companyType === 'branch' ? 
+                                selectedCountry === 'netherlands' ? '€0' : 
+                                selectedCountry === 'germany' ? '€49' : 
+                                selectedCountry === 'france' ? '€100' : 
+                                selectedCountry === 'spain' ? '€300' : 
+                                selectedCountry === 'italy' ? '€200' : 
+                                selectedCountry === 'austria' ? '€200' : 
+                                selectedCountry === 'poland' ? '€100' : 
+                                selectedCountry === 'estonia' ? '€0' : 
+                                selectedCountry === 'bulgaria' ? '€100' : 
+                                selectedCountry === 'hungary' ? '€50' : '€100'
+                              : 
+                                selectedCountry === 'netherlands' ? '€100' : 
+                                selectedCountry === 'germany' ? '€400' : 
+                                selectedCountry === 'france' ? '€400' : 
+                                selectedCountry === 'spain' ? '€700' : 
+                                selectedCountry === 'italy' ? '€500' : 
+                                selectedCountry === 'austria' ? '€300' : 
+                                selectedCountry === 'poland' ? '€200' : 
+                                selectedCountry === 'estonia' ? '€75' : 
+                                selectedCountry === 'bulgaria' ? '€200' : 
+                                selectedCountry === 'hungary' ? '€200' : '€200'
+                              }
                             </span>
                           </div>
                           <div className="flex justify-between py-2">
@@ -1196,7 +1240,29 @@ export function CompanyFormationPage() {
                               Total
                             </span>
                             <span className="text-[#EA3A70] font-bold text-xl">
-                              {companyType === 'branch' ? selectedCountry === 'netherlands' ? '€1,045' : selectedCountry === 'germany' ? '€1,445' : selectedCountry === 'france' ? '€1,345' : '€1,645' : selectedCountry === 'netherlands' ? '€1,745' : selectedCountry === 'germany' ? '€2,395' : selectedCountry === 'france' ? '€2,045' : '€2,445'}
+                              {companyType === 'branch' ? 
+                                selectedCountry === 'netherlands' ? '€80' : 
+                                selectedCountry === 'germany' ? '€899' : 
+                                selectedCountry === 'france' ? '€1,850' : 
+                                selectedCountry === 'spain' ? '€1,050' : 
+                                selectedCountry === 'italy' ? '€1,300' : 
+                                selectedCountry === 'austria' ? '€1,728' : 
+                                selectedCountry === 'poland' ? '€600' : 
+                                selectedCountry === 'estonia' ? '€190' : 
+                                selectedCountry === 'bulgaria' ? '€500' : 
+                                selectedCountry === 'hungary' ? '€700' : '€800'
+                              : 
+                                selectedCountry === 'netherlands' ? '€899' : 
+                                selectedCountry === 'germany' ? '€1,900' : 
+                                selectedCountry === 'france' ? '€2,900' : 
+                                selectedCountry === 'spain' ? '€3,200' : 
+                                selectedCountry === 'italy' ? '€3,300' : 
+                                selectedCountry === 'austria' ? '€2,500' : 
+                                selectedCountry === 'poland' ? '€1,400' : 
+                                selectedCountry === 'estonia' ? '€340' : 
+                                selectedCountry === 'bulgaria' ? '€850' : 
+                                selectedCountry === 'hungary' ? '€1,700' : '€1,700'
+                              }
                             </span>
                           </div>
                         </div>

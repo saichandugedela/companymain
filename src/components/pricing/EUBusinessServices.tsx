@@ -5,14 +5,14 @@ export function EUBusinessServices() {
     id: 'branch',
     title: 'Branch Registration',
     description: 'Register your company branch in the EU',
-    price: '€295',
+    price: '€80-1,850',
     included: true,
     icon: <BuildingIcon className="h-6 w-6 text-indigo-300" />
   }, {
     id: 'vat',
     title: 'VAT ID Registration',
     description: 'Obtain VAT number for your business',
-    price: '€75',
+    price: '€0-850',
     included: true,
     icon: <EuroIcon className="h-6 w-6 text-indigo-300" />
   }, {

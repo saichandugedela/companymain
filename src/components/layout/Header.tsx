@@ -1,8 +1,9 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { MenuIcon, XIcon, BuildingIcon, ChevronDownIcon, BookOpenIcon, PercentIcon, CoinsIcon, FileTextIcon, UsersIcon, GlobeIcon, SearchIcon, CheckIcon, ChevronUpIcon } from 'lucide-react';
+import { MenuIcon, XIcon, BuildingIcon, ChevronDownIcon, BookOpenIcon, PercentIcon, CoinsIcon, FileTextIcon, UsersIcon, GlobeIcon, SearchIcon, CheckIcon, ChevronUpIcon, MicIcon } from 'lucide-react';
 import { countries } from '../../constants/countries';
 import logo from '../../hoclogo.png';
+import { createPortal } from 'react-dom';
 
 // Country groups based on complexity
 const COUNTRY_GROUPS = {
@@ -11,32 +12,42 @@ const COUNTRY_GROUPS = {
   COMPLEX: ['austria', 'poland', 'hungary', 'greece', 'romania', 'bulgaria']
 };
 // Popular countries to display in the selector
-const popularCountries = ['netherlands', 'germany', 'france', 'spain', 'ireland'];
+const popularCountries = ['netherlands', 'germany', 'france', 'spain', 'ireland', 'italy', 'belgium', 'austria', 'denmark', 'finland', 'sweden'];
 // Get country flag emoji
-const getCountryFlag = countryCode => {
-  const flagEmojis = {
-    netherlands: '🇳🇱',
-    germany: '🇩🇪',
-    france: '🇫🇷',
-    spain: '🇪🇸',
-    ireland: '🇮🇪',
-    belgium: '🇧🇪',
-    italy: '🇮🇹',
-    luxembourg: '🇱🇺',
+const getCountryFlag = (countryCode: string) => {
+  const flagEmojis: { [key: string]: string } = {
     austria: '🇦🇹',
-    poland: '🇵🇱',
-    hungary: '🇭🇺',
-    greece: '🇬🇷',
-    romania: '🇷🇴',
+    belgium: '🇧🇪',
     bulgaria: '🇧🇬',
+    croatia: '🇭🇷',
+    cyprus: '🇨🇾',
+    czechia: '🇨🇿',
+    denmark: '🇩🇰',
     estonia: '🇪🇪',
+    finland: '🇫🇮',
+    france: '🇫🇷',
+    germany: '🇩🇪',
+    greece: '🇬🇷',
+    hungary: '🇭🇺',
+    ireland: '🇮🇪',
+    italy: '🇮🇹',
+    latvia: '🇱🇻',
     lithuania: '🇱🇹',
-    latvia: '🇱🇻'
+    luxembourg: '🇱🇺',
+    malta: '🇲🇹',
+    netherlands: '🇳🇱',
+    poland: '🇵🇱',
+    portugal: '🇵🇹',
+    romania: '🇷🇴',
+    slovakia: '🇸🇰',
+    slovenia: '🇸🇮',
+    spain: '🇪🇸',
+    sweden: '🇸🇪'
   };
   return flagEmojis[countryCode] || '🇪🇺';
 };
 // Function to determine country complexity group
-const getCountryComplexityGroup = countryCode => {
+const getCountryComplexityGroup = (countryCode: string) => {
   if (COUNTRY_GROUPS.FAST.includes(countryCode)) return 'Fast';
   if (COUNTRY_GROUPS.MEDIUM.includes(countryCode)) return 'Medium';
   if (COUNTRY_GROUPS.COMPLEX.includes(countryCode)) return 'Complex';
@@ -154,6 +165,7 @@ export function Header() {
   const [selectedCountry, setSelectedCountry] = useState('netherlands');
   const [showCountrySelector, setShowCountrySelector] = useState(false);
   const [countrySearchQuery, setCountrySearchQuery] = useState('');
+  const [showVoiceAssistant, setShowVoiceAssistant] = useState(false);
   const location = useLocation();
   const dropdownRef = useRef<HTMLDivElement>(null);
 
@@ -575,11 +587,23 @@ export function Header() {
                 </div>
               )}
             </div>
+
+            {/* Voice Assistant */}
+            <div className="relative">
+              <button
+                onClick={() => setShowVoiceAssistant(true)}
+                className="px-4 py-2 rounded-lg text-sm font-medium transition-colors flex items-center text-white hover:bg-[#1B1537] hover:text-[#EA3A70]"
+                title="Voice Assistant"
+              >
+                <MicIcon className="h-4 w-4 mr-2" />
+                <span>Voice Assistant</span>
+              </button>
+            </div>
           </nav>
           {/* CTA Buttons */}
           <div className="hidden md:flex items-center space-x-3">
             <a 
-              href="https://clientdashboard.houseofcompanies.co.in/" 
+              href="https://clientdashboard2.houseofcompanies.co.in/" 
               target="_blank" 
               rel="noopener noreferrer"
               className="bg-[#EA3A70] hover:bg-[#EA3A70]/90 text-white px-4 py-2 rounded-lg text-sm font-medium shadow-md shadow-[#EA3A70]/20"
@@ -731,74 +755,155 @@ export function Header() {
           </div>
         </div>}
       {/* Country Selector Modal */}
-      {showCountrySelector && <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-[#1B1537] rounded-xl border border-[#2D2755] max-w-md w-full max-h-[90vh] overflow-hidden animate-fadeIn">
-            <div className="p-6 border-b border-[#2D2755] flex justify-between items-center">
+      {showCountrySelector && createPortal(
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-[9999] flex items-center justify-center p-4" style={{ isolation: 'isolate' }}>
+          <div className="bg-[#1B1537] rounded-xl border border-[#2D2755] w-full max-w-md max-h-[90vh] flex flex-col shadow-2xl relative">
+            {/* Header */}
+            <div className="p-6 border-b border-[#2D2755] flex justify-between items-center flex-shrink-0">
               <h3 className="text-xl font-bold text-white">Select Country</h3>
-              <button onClick={() => setShowCountrySelector(false)} className="p-2 rounded-full hover:bg-[#2D2755]/50 transition-colors">
+              <button 
+                onClick={() => setShowCountrySelector(false)} 
+                className="p-2 rounded-full hover:bg-[#2D2755]/50 transition-colors"
+              >
                 <XIcon className="h-5 w-5 text-white" />
               </button>
             </div>
-            <div className="p-6">
-              <p className="text-indigo-200 mb-4">
-                Select your country of interest to see tailored content across
-                our site
-              </p>
-              {/* Search Box */}
-              <div className="relative mb-4">
-                <SearchIcon className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-indigo-400" />
-                <input type="text" placeholder="Search countries..." value={countrySearchQuery} onChange={e => setCountrySearchQuery(e.target.value)} className="w-full bg-[#0F0B1F] border border-[#2D2755] rounded-lg pl-10 pr-4 py-2 text-white placeholder-indigo-400 focus:outline-none focus:border-[#EA3A70]/50" />
-              </div>
-              {/* Popular Countries */}
-              <div className="mb-6">
-                <h4 className="text-xs font-medium text-indigo-400 mb-2 uppercase">
-                  Popular Countries
-                </h4>
-                <div className="grid grid-cols-2 gap-2">
-                  {popularCountries.map(countryCode => <button key={countryCode} onClick={() => handleCountryChange(countryCode)} className={`flex items-center justify-between p-2 rounded-md transition-colors ${selectedCountry === countryCode ? 'bg-[#EA3A70]/20 border border-[#EA3A70]/30' : 'hover:bg-[#2D2755]/50 border border-transparent'}`}>
-                      <div className="flex items-center">
-                        <span className="text-xl mr-2" aria-hidden="true">
-                          {getCountryFlag(countryCode)}
-                        </span>
-                        <span className="text-white">
-                          {countries[countryCode as keyof typeof countries]}
-                        </span>
-                      </div>
-                      {selectedCountry === countryCode && <CheckIcon className="h-4 w-4 text-[#EA3A70]" />}
-                    </button>)}
+            
+            {/* Scrollable Content */}
+            <div className="flex-1 overflow-y-auto">
+              <div className="p-6">
+                <p className="text-indigo-200 mb-4">
+                  Select your country of interest to see tailored content across
+                  our site
+                </p>
+                
+                {/* Search Box */}
+                <div className="relative mb-4">
+                  <SearchIcon className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-indigo-400" />
+                  <input 
+                    type="text" 
+                    placeholder="Search countries..." 
+                    value={countrySearchQuery} 
+                    onChange={e => setCountrySearchQuery(e.target.value)} 
+                    className="w-full bg-[#0F0B1F] border border-[#2D2755] rounded-lg pl-10 pr-4 py-2 text-white placeholder-indigo-400 focus:outline-none focus:border-[#EA3A70]/50" 
+                  />
                 </div>
-              </div>
-              {/* Other EU Countries */}
-              <div>
-                <h4 className="text-xs font-medium text-indigo-400 mb-2 uppercase">
-                  {countrySearchQuery ? 'Search Results' : 'All EU Countries'}
-                </h4>
-                <div className="grid grid-cols-2 gap-2 max-h-60 overflow-y-auto pr-1 scrollbar-thin scrollbar-thumb-indigo-700 scrollbar-track-indigo-900">
-                  {filteredCountries.filter(code => !popularCountries.includes(code) || countrySearchQuery).map(countryCode => <button key={countryCode} onClick={() => handleCountryChange(countryCode)} className={`flex items-center justify-between p-2 rounded-md transition-colors ${selectedCountry === countryCode ? 'bg-[#EA3A70]/20 border border-[#EA3A70]/30' : 'hover:bg-[#2D2755]/50 border border-transparent'}`}>
+                
+                {/* Popular Countries */}
+                <div className="mb-6">
+                  <h4 className="text-xs font-medium text-indigo-400 mb-2 uppercase">
+                    Popular Countries
+                  </h4>
+                  <div className="grid grid-cols-1 gap-2">
+                    {popularCountries.map(countryCode => (
+                      <button 
+                        key={countryCode} 
+                        onClick={() => handleCountryChange(countryCode)} 
+                        className={`flex items-center justify-between p-3 rounded-md transition-colors ${
+                          selectedCountry === countryCode 
+                            ? 'bg-[#EA3A70]/20 border border-[#EA3A70]/30' 
+                            : 'hover:bg-[#2D2755]/50 border border-transparent'
+                        }`}
+                      >
                         <div className="flex items-center">
-                          <span className="text-xl mr-2" aria-hidden="true">
+                          <span className="text-xl mr-3" aria-hidden="true">
                             {getCountryFlag(countryCode)}
                           </span>
-                          <span className="text-white">
+                          <span className="text-white text-sm">
                             {countries[countryCode as keyof typeof countries]}
                           </span>
                         </div>
                         {selectedCountry === countryCode && <CheckIcon className="h-4 w-4 text-[#EA3A70]" />}
-                      </button>)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                
+                {/* All Countries */}
+                <div>
+                  <h4 className="text-xs font-medium text-indigo-400 mb-2 uppercase">
+                    {countrySearchQuery ? 'Search Results' : 'All Countries'}
+                  </h4>
+                  <div className="grid grid-cols-1 gap-2">
+                    {filteredCountries.map(countryCode => (
+                      <button 
+                        key={countryCode} 
+                        onClick={() => handleCountryChange(countryCode)} 
+                        className={`flex items-center justify-between p-3 rounded-md transition-colors ${
+                          selectedCountry === countryCode 
+                            ? 'bg-[#EA3A70]/20 border border-[#EA3A70]/30' 
+                            : 'hover:bg-[#2D2755]/50 border border-transparent'
+                        }`}
+                      >
+                        <div className="flex items-center">
+                          <span className="text-xl mr-3" aria-hidden="true">
+                            {getCountryFlag(countryCode)}
+                          </span>
+                          <span className="text-white text-sm">
+                            {countries[countryCode as keyof typeof countries]}
+                          </span>
+                        </div>
+                        {selectedCountry === countryCode && <CheckIcon className="h-4 w-4 text-[#EA3A70]" />}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
-            <div className="p-4 border-t border-[#2D2755] bg-[#0F0B1F]/50">
+            
+            {/* Footer */}
+            <div className="p-4 border-t border-[#2D2755] bg-[#0F0B1F]/50 flex-shrink-0">
               <div className="flex justify-between items-center">
                 <p className="text-xs text-indigo-300">
                   Your selection will be remembered across the site
                 </p>
-                <button onClick={() => setShowCountrySelector(false)} className="px-4 py-2 bg-[#EA3A70] text-white rounded-lg hover:bg-[#EA3A70]/90 transition-colors text-sm font-medium">
+                <button 
+                  onClick={() => setShowCountrySelector(false)} 
+                  className="px-4 py-2 bg-[#EA3A70] text-white rounded-lg hover:bg-[#EA3A70]/90 transition-colors text-sm font-medium"
+                >
                   Confirm Selection
                 </button>
               </div>
             </div>
           </div>
-        </div>}
+        </div>,
+        document.body
+      )}
+
+      {/* Voice Assistant Modal */}
+      {showVoiceAssistant && createPortal(
+        <div className="fixed inset-0 bg-black/95 backdrop-blur-md z-[9999] flex items-center justify-center p-4" style={{ isolation: 'isolate' }}>
+          <div className="relative w-full max-w-4xl h-[85vh] bg-[#000000] rounded-2xl shadow-2xl overflow-hidden border border-indigo-900/30">
+            {/* Header with Voice Assistant Icon and Text */}
+            <div className="absolute top-0 left-0 right-0 z-10 bg-black/98 backdrop-blur-sm border-b border-indigo-900/40 px-6 py-4 flex items-center justify-between">
+              <div className="flex items-center">
+                <div className="p-2 bg-[#EA3A70]/20 rounded-lg mr-3 border border-[#EA3A70]/30">
+                  <MicIcon className="h-5 w-5 text-[#EA3A70]" />
+                </div>
+                <span className="text-lg font-semibold text-white">Voice Assistant</span>
+              </div>
+              <button 
+                onClick={() => setShowVoiceAssistant(false)} 
+                className="p-2 hover:bg-indigo-900/30 text-gray-400 hover:text-white rounded-full transition-colors border border-indigo-800/40"
+              >
+                <XIcon className="h-5 w-5" />
+              </button>
+            </div>
+            
+            {/* Iframe */}
+            <iframe
+              src="https://voice-xi-seven.vercel.app/"
+              className="w-full h-full border-0 mt-16"
+              title="Voice Assistant"
+              allow="microphone; camera; geolocation"
+              allowFullScreen
+              style={{
+                backgroundColor: '#000000'
+              }}
+            />
+          </div>
+        </div>,
+        document.body
+      )}
     </header>;
 }

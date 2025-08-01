@@ -59,13 +59,13 @@ export function ServiceTemplate() {
   }];
   const pricingPackages = [{
     name: 'Basic',
-    price: '€499',
+            price: '€199',
     description: 'Essential company formation service for startups and small businesses.',
     buttonText: 'Get Started',
     buttonLink: '/get-started?plan=basic'
   }, {
     name: 'Standard',
-    price: '€999',
+            price: '€399',
     description: 'Comprehensive formation package with additional legal support.',
     buttonText: 'Get Started',
     buttonLink: '/get-started?plan=standard',

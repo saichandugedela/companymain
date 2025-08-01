@@ -90,7 +90,7 @@ export function PathToIndependence() {
         },
         {
           label: 'Monthly Cost',
-          value: '€499',
+          value: '€199',
         },
         {
           label: 'Service Providers',

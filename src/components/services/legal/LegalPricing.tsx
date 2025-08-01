@@ -3,25 +3,25 @@ import { CheckIcon, XIcon } from 'lucide-react';
 export function LegalPricing() {
   const plans = [{
     name: 'Basic',
-    price: '€29',
+    price: '€49',
     period: 'per month',
     description: 'Essential legal documents for small businesses',
-    features: ['5 legal documents per month', 'Basic customization', 'Standard templates', 'Email support', 'Single country focus'],
+    features: ['10 legal documents per month', 'Basic customization', 'Standard templates', 'Email support', 'Single country focus'],
     notIncluded: ['Multi-country support', 'Advanced AI customization', 'Legal expert review', 'Company-wide access'],
     cta: 'Get Started',
     highlighted: false
   }, {
     name: 'Business',
-    price: '€79',
+    price: '€99',
     period: 'per month',
     description: 'Comprehensive legal coverage for growing companies',
-    features: ['20 legal documents per month', 'Advanced AI customization', 'Premium templates', 'Priority support', 'Multi-country support', 'Document history & storage', 'Basic legal expert review'],
+    features: ['25 legal documents per month', 'Advanced AI customization', 'Premium templates', 'Priority support', 'Multi-country support', 'Document history & storage', 'Basic legal expert review'],
     notIncluded: ['Unlimited documents', 'Company-wide access'],
     cta: 'Get Business Plan',
     highlighted: true
   }, {
     name: 'Enterprise',
-    price: '€199',
+    price: '€249',
     period: 'per month',
     description: 'Complete legal solution for established businesses',
     features: ['Unlimited legal documents', 'Full AI customization suite', 'All premium templates', '24/7 priority support', 'All EU countries included', 'Comprehensive document management', 'Full legal expert review', 'Company-wide access', 'Custom templates'],

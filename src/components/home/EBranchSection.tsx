@@ -122,7 +122,7 @@ export function EBranchSection() {
                 <div className="flex justify-between items-center mb-2">
                   <span className="text-gray-300">Starting from</span>
                   <div className="flex items-baseline">
-                    <span className="text-3xl font-bold text-white">€499</span>
+                                            <span className="text-3xl font-bold text-white">€199</span>
                     <span className="text-gray-300 ml-1">/month</span>
                   </div>
                 </div>

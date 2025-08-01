@@ -58,7 +58,7 @@ export function AboutUs() {
   const features = [
     {
       icon: RocketIcon,
-      title: 'Digital-First Experience',
+      title: 'Digital Experience',
       description:
         'Fully remote onboarding and document processing that saves time and eliminates paperwork.',
     },
@@ -94,13 +94,12 @@ export function AboutUs() {
       name: 'Anne Vermeulen',
       role: 'Co-Founder & COO',
       email: 'anne@houseofcompanies.io',
-      image:
-        'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80',
+      image: null,
       country: '🇳🇱',
     },
     {
       name: 'Krishna Kishore',
-      role: 'Director',
+      role: ' Managing Director',
       email: 'krishna@houseofcompanies.io',
       image:
         'https://media.licdn.com/dms/image/v2/D5603AQGzCQKnRahk8w/profile-displayphoto-shrink_400_400/B56ZWqXYmfGQA0-/0/1742320012152?e=1754524800&v=beta&t=fHj3DqjSXjmBuAqNougzimtIMGWK5Hf0hdWrJSpTOKU',
@@ -389,12 +388,20 @@ export function AboutUs() {
                   <p className="text-gray-400 text-sm">{member.email}</p>
                 </div>
                 <div className="relative h-64"> {/* Increased height and moved to bottom */}
-                  <img
-                    src={member.image}
-                    alt={member.name}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#1B1537]/10"></div>
+                  {member.image ? (
+                    <>
+                      <img
+                        src={member.image}
+                        alt={member.name}
+                        className="w-full h-full object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-b from-transparent to-[#1B1537]/10"></div>
+                    </>
+                  ) : (
+                    <div className="w-full h-full bg-[#EA3A70]/20 flex items-center justify-center">
+                      <UsersIcon className="w-16 h-16 text-[#EA3A70]" />
+                    </div>
+                  )}
                 </div>
               </motion.div>
             ))}

@@ -309,17 +309,17 @@ export function InteractiveDemo() {
                 <div className="space-y-2">
                   <div className="flex justify-between">
                     <span className="text-indigo-300">Company Formation:</span>
-                    <span className="text-white font-medium">€999</span>
+                    <span className="text-white font-medium">€1,500</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-indigo-300">Monthly Fee:</span>
-                    <span className="text-white font-medium">€499/month</span>
+                    <span className="text-white font-medium">€199/month</span>
                   </div>
                   <div className="flex justify-between pt-2 border-t border-indigo-500/30">
                     <span className="text-indigo-300 font-medium">
                       Total Initial Cost:
                     </span>
-                    <span className="text-[#EA3A70] font-bold">€1,498</span>
+                    <span className="text-[#EA3A70] font-bold">€1,699</span>
                   </div>
                 </div>
               </div>

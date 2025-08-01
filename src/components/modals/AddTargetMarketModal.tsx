@@ -15,13 +15,13 @@ export function AddTargetMarketModal({
   }, {
     country: 'Germany',
     setupTime: '72-96h',
-    monthlyFee: '€125',
+            monthlyFee: '€199',
     benefits: ['Largest EU economy', 'Strong manufacturing sector', 'Innovation hub'],
     icon: '🇩🇪'
   }, {
     country: 'France',
     setupTime: '48-72h',
-    monthlyFee: '€115',
+            monthlyFee: '€199',
     benefits: ['Second-largest EU economy', 'Strategic location', 'Large consumer market'],
     icon: '🇫🇷'
   }, {
