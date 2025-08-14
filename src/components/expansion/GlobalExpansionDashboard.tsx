@@ -1,16 +1,17 @@
 import React, { useState } from 'react';
-import { CountryExpansionCard, CountryExpansion, ExpansionMethod, ExpansionStatus } from './CountryExpansionCard';
-import { GlobeIcon, PlusIcon, ArrowRightIcon, BuildingIcon, ChevronDownIcon } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { CountryExpansionCard, CountryExpansion } from './CountryExpansionCard';
+import { PlusIcon, ArrowRightIcon } from 'lucide-react';
 interface GlobalExpansionDashboardProps {
-  userName: string;
-  companyName: string;
+  userName?: string;
+  companyName?: string;
 }
 export function GlobalExpansionDashboard({
   userName,
   companyName
-}: GlobalExpansionDashboardProps) {
+}: GlobalExpansionDashboardProps = {}) {
+  const navigate = useNavigate();
   const [selectedExpansion, setSelectedExpansion] = useState<string | null>(null);
-  const [expandedInfo, setExpandedInfo] = useState(false);
   const expansions: CountryExpansion[] = [{
     id: '1',
     country: 'Netherlands',
@@ -59,6 +60,11 @@ export function GlobalExpansionDashboard({
   }];
   const handleSelect = (id: string) => {
     setSelectedExpansion(id === selectedExpansion ? null : id);
+    
+    // Navigate to Netherlands page when Netherlands is selected
+    if (id === '1') { // Netherlands has id '1'
+      navigate('/netherlands-business-setup');
+    }
   };
   const selectedCountry = selectedExpansion ? expansions.find(exp => exp.id === selectedExpansion) : null;
   return <div className="space-y-8">

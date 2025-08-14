@@ -27,6 +27,7 @@ import { PaymentTest } from './pages/PaymentTest'
 import { ChatbotWidget } from './components/ChatbotWidget'
 import { AboutUs } from './pages/AboutUs'
 import {SurveyForm} from './components/SurveyForm'
+import { NetherlandsProductPage } from './components/expansion/NetherlandsProductPage'
 
 import './styles/globals.css'
 
@@ -70,6 +71,7 @@ export function App() {
         <Route path="/blog" element={<BlogPage />} />
         <Route path="/blog/:id" element={<BlogDetail />} />
         <Route path="/about-us" element={<AboutUs />} />
+        <Route path="/netherlands-business-setup" element={<NetherlandsProductPage />} />
         <Route path="/payment-success" element={<PaymentSuccess />} />
         <Route path="/payment-cancelled" element={<PaymentCancelled />} />
         <Route path="/payment-test" element={<PaymentTest />} />

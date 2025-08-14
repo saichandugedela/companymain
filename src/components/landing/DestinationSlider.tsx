@@ -16,7 +16,7 @@ import {
   BarChartIcon,
   SparklesIcon,
 } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 const destinations = [
   {
     city: 'Berlin',
@@ -290,6 +290,7 @@ export function DestinationSlider() {
   const [selectedDestination, setSelectedDestination] = useState<any>(null)
   const [selectedCategory, setSelectedCategory] =
     useState<string>('All Destinations')
+  const navigate = useNavigate(); // Add this line
   const categories = [
     'All Destinations',
     'Sales Office',
@@ -425,7 +426,16 @@ export function DestinationSlider() {
                     Register Entity
                   </Link>
                   <button
-                    onClick={() => setSelectedDestination(destination)}
+                    onClick={() => {
+                      if (
+                        destination.city === 'Amsterdam' &&
+                        destination.country === 'Netherlands'
+                      ) {
+                        navigate('/netherlands-business-setup');
+                      } else {
+                        setSelectedDestination(destination);
+                      }
+                    }}
                     className="bg-[#0F0B1F] text-[#EA3A70] border border-[#EA3A70] py-2 px-4 rounded transition-colors text-sm flex items-center justify-center"
                   >
                     <InfoIcon className="h-4 w-4 mr-2" />

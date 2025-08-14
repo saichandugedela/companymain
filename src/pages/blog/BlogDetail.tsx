@@ -11,6 +11,7 @@ import {
 import { Header } from "../../components/layout/Header";
 import { Footer } from "../../components/layout/Footer";
 import { createClient } from "@supabase/supabase-js";
+import "./BlogPage.css";
 
 const supabaseUrl = 'https://ioztpmluibvrvkvywvnp.supabase.co';
 const supabaseAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlvenRwbWx1aWJ2cnZrdnl3dm5wIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDcxMzY0OTQsImV4cCI6MjA2MjcxMjQ5NH0.E3ktAWoXBGSpb1NIEaj070ZY6LfngvLUXhZ3iNsH-eg';
@@ -29,21 +30,21 @@ interface BlogPost {
 }
 
 export function BlogDetail() {
-  const { postId } = useParams<{ postId: string }>();
+  const { id } = useParams<{ id: string }>();
   const [blogPost, setBlogPost] = useState<BlogPost | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchBlogPost = async () => {
-      if (!postId) return;
+      if (!id) return;
 
       try {
         setLoading(true);
         const { data, error } = await supabase
           .from("blog_posts")
           .select("*")
-          .eq("id", postId)
+          .eq("id", id)
           .single();
 
         if (error || !data) {
@@ -68,7 +69,7 @@ export function BlogDetail() {
     };
 
     fetchBlogPost();
-  }, [postId]);
+  }, [id]);
 
   const formatDate = (date: string) =>
     new Date(date).toLocaleDateString("en-US", {
@@ -173,7 +174,7 @@ export function BlogDetail() {
 
     <div className="flex justify-center">
       <article
-        className="prose prose-invert text-white max-w-3xl"
+        className="blog-content max-w-3xl"
         dangerouslySetInnerHTML={{
           __html: DOMPurify.sanitize(blogPost.blog_content),
         }}

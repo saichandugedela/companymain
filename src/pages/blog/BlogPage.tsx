@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { Header } from "../../components/layout/Header";
 import { Footer } from "../../components/layout/Footer";
+import { AddBlogPost } from "../../components/blog/AddBlogPost";
 import { createClient } from "@supabase/supabase-js";
 
 const supabaseUrl = 'https://ioztpmluibvrvkvywvnp.supabase.co';
@@ -96,7 +97,13 @@ export function BlogPage() {
     const text = div.textContent || div.innerText || "";
     const truncated =
       text.length > maxLength ? text.substring(0, maxLength) + "..." : text;
-    return DOMPurify.sanitize(truncated);
+    return truncated;
+  };
+
+  const extractTextFromHTML = (html: string) => {
+    const div = document.createElement("div");
+    div.innerHTML = html;
+    return div.textContent || div.innerText || "";
   };
 
   if (loading) {
@@ -137,6 +144,13 @@ export function BlogPage() {
             on business formation and strategy across Europe.
           </p>
         </div>
+        
+        {/* Add Blog Post Component - Only show if no posts exist */}
+        {blogPosts.length === 0 && (
+          <div className="mt-8 max-w-md mx-auto">
+            <AddBlogPost />
+          </div>
+        )}
 
         <div className="mt-10 flex flex-col md:flex-row items-center justify-center gap-4">
           <div className="relative w-full max-w-md">
@@ -199,14 +213,10 @@ export function BlogPage() {
                     <h3 className="text-xl font-bold text-white mb-3 line-clamp-2">
                       {post.title}
                     </h3>
-                    <div
-                      className="text-gray-300 text-sm mb-4 line-clamp-3"
-                      dangerouslySetInnerHTML={{
-                        __html: DOMPurify.sanitize(
-                          truncateHTML(post.blog_content, 200)
-                        ),
-                      }}
-                    />
+                    <div className="text-gray-300 text-sm mb-4 line-clamp-3">
+                      {extractTextFromHTML(post.blog_content).substring(0, 200)}
+                      {extractTextFromHTML(post.blog_content).length > 200 && "..."}
+                    </div>
                     <Link
                       to={`/blog/${post.id}`}
                       className="inline-flex items-center text-[#EA3A70] hover:text-[#EA3A70]/80 font-medium"
