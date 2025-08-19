@@ -211,159 +211,7 @@ export function Header() {
     countries[code as keyof typeof countries].toLowerCase().includes(countrySearchQuery.toLowerCase())
   );
 
-  // Tutorial categories and items
-  const tutorialCategories = [
-    {
-      name: 'Getting Started',
-      icon: BookOpenIcon,
-      items: [
-        {
-          name: `Choosing the Right ${countries[selectedCountry as keyof typeof countries]} Business Entity`,
-          description: 'Find the best legal structure for your needs',
-          href: `/tutorials/choosing-${selectedCountry}-business-entity`,
-          countrySpecific: true,
-        },
-        {
-          name: `Required Documents for ${countries[selectedCountry as keyof typeof countries]} Registration`,
-          description: 'Prepare all necessary paperwork',
-          href: `/tutorials/required-documents-${selectedCountry}`,
-          countrySpecific: true,
-        },
-        {
-          name: 'Understanding EU Business Registration',
-          description: 'Navigate the registration process',
-          href: '/tutorials/eu-registration-process',
-          countrySpecific: false,
-        },
-      ],
-    },
-    {
-      name: 'Business Formation',
-      icon: BuildingIcon,
-      items: [
-        {
-          name: `Setting Up a ${countries[selectedCountry as keyof typeof countries]} Company`,
-          description: 'Create a private limited company',
-          href: `/tutorials/setting-up-${selectedCountry}-company`,
-          countrySpecific: true,
-        },
-        {
-          name: `Branch Registration in ${countries[selectedCountry as keyof typeof countries]}`,
-          description: `Establish a foreign branch in ${countries[selectedCountry as keyof typeof countries]}`,
-          href: `/tutorials/branch-registration/${selectedCountry}`,
-          countrySpecific: true,
-        },
-        {
-          name: 'Articles of Association',
-          description: 'Understand key components',
-          href: '/tutorials/articles-of-association',
-          countrySpecific: false,
-        },
-        {
-          name: 'Appointing Directors',
-          description: 'Legal requirements for management',
-          href: '/tutorials/appointing-directors',
-          countrySpecific: false,
-        },
-      ],
-    },
-    {
-      name: 'Taxation',
-      icon: PercentIcon,
-      items: [
-        {
-          name: `${countries[selectedCountry as keyof typeof countries]} VAT Requirements`,
-          description: 'Understand value-added tax obligations',
-          href: `/tutorials/${selectedCountry}-vat-requirements`,
-          countrySpecific: true,
-        },
-        {
-          name: `Corporate Tax Filing in ${countries[selectedCountry as keyof typeof countries]}`,
-          description: 'Annual corporate tax procedures',
-          href: `/tutorials/${selectedCountry}-corporate-tax-filing`,
-          countrySpecific: true,
-        },
-        {
-          name: 'EU Tax Incentives',
-          description: 'Benefits for European businesses',
-          href: '/tutorials/eu-tax-incentives',
-          countrySpecific: false,
-        },
-      ],
-    },
-    {
-      name: 'Banking & Finance',
-      icon: CoinsIcon,
-      items: [
-        {
-          name: `${countries[selectedCountry as keyof typeof countries]} Business Bank Account`,
-          description: 'Opening and managing accounts',
-          href: `/tutorials/${selectedCountry}-business-bank-account`,
-          countrySpecific: true,
-        },
-        {
-          name: `Business Financing in ${countries[selectedCountry as keyof typeof countries]}`,
-          description: 'Funding sources in your target country',
-          href: `/tutorials/${selectedCountry}-business-financing`,
-          countrySpecific: true,
-        },
-        {
-          name: 'Managing International Payments',
-          description: 'Cross-border transaction best practices',
-          href: '/tutorials/managing-international-payments',
-          countrySpecific: false,
-        },
-      ],
-    },
-    {
-      name: 'Compliance',
-      icon: FileTextIcon,
-      items: [
-        {
-          name: `${countries[selectedCountry as keyof typeof countries]} Compliance Calendar`,
-          description: 'Key deadlines for companies',
-          href: `/tutorials/${selectedCountry}-compliance-calendar`,
-          countrySpecific: true,
-        },
-        {
-          name: `UBO Registration in ${countries[selectedCountry as keyof typeof countries]}`,
-          description: 'Ultimate beneficial owner requirements',
-          href: `/tutorials/${selectedCountry}-ubo-registration`,
-          countrySpecific: true,
-        },
-        {
-          name: 'GDPR Compliance',
-          description: 'Data protection for EU businesses',
-          href: '/tutorials/gdpr-compliance',
-          countrySpecific: false,
-        },
-      ],
-    },
-    {
-      name: 'Human Resources',
-      icon: UsersIcon,
-      items: [
-        {
-          name: `Hiring Employees in ${countries[selectedCountry as keyof typeof countries]}`,
-          description: 'Employment regulations explained',
-          href: `/tutorials/hiring-employees-${selectedCountry}`,
-          countrySpecific: true,
-        },
-        {
-          name: `${countries[selectedCountry as keyof typeof countries]} Employment Contracts`,
-          description: 'Legal requirements explained',
-          href: `/tutorials/${selectedCountry}-employment-contracts`,
-          countrySpecific: true,
-        },
-        {
-          name: 'EU Payroll and Benefits',
-          description: 'Administration and compliance',
-          href: '/tutorials/eu-payroll-benefits',
-          countrySpecific: false,
-        },
-      ],
-    },
-  ];
+
 
   return  <header className="bg-[#0F0B1F]/80 backdrop-blur-md border-b border-[#2D2755] sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -461,104 +309,17 @@ export function Header() {
               ) : null
             ))}
 
-            {/* Tutorials Mega Menu with Country Selector - moved before Resources */}
-            <div className="relative">
-              <button
-                onClick={() => toggleDropdown('tutorials')}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors flex items-center ${
-                  location.pathname.startsWith('/tutorials')
-                    ? 'bg-[#EA3A70]/10 text-[#EA3A70]'
-                    : 'text-white hover:bg-[#1B1537] hover:text-white'
-                }`}
-              >
-                <div className="flex items-center">
-                  <span className="mr-2">Tutorials</span>
-                  <div className="flex items-center bg-[#2D2755]/50 rounded-full px-2 py-0.5 text-xs">
-                    <span className="mr-1" aria-hidden="true">
-                      {getCountryFlag(selectedCountry)}
-                    </span>
-                    <span className="uppercase">
-                      {selectedCountry.substring(0, 2)}
-                    </span>
-                  </div>
-                </div>
-                <ChevronDownIcon className="h-4 w-4 ml-1" />
-              </button>
-              {openDropdown === 'tutorials' && (
-                <div className="absolute top-full right-0 mt-1 w-[600px] bg-[#1B1537] rounded-lg shadow-lg shadow-black/20 border border-[#2D2755] p-4 z-20 max-h-[70vh] overflow-y-auto">
-                  <div className="flex justify-between items-center mb-4 pb-2 border-b border-[#2D2755]">
-                    <div className="flex items-center">
-                      <span className="text-2xl mr-2" aria-hidden="true">
-                        {getCountryFlag(selectedCountry)}
-                      </span>
-                      <div>
-                        <div className="text-xs text-indigo-300">
-                          Currently viewing
-                        </div>
-                        <div className="text-white font-medium">
-                          {countries[selectedCountry as keyof typeof countries]}
-                        </div>
-                      </div>
-                    </div>
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        setShowCountrySelector(true)
-                      }}
-                      className="px-3 py-1 bg-[#2D2755] hover:bg-[#3D3765] text-white text-sm rounded-lg transition-colors flex items-center"
-                    >
-                      <GlobeIcon className="h-4 w-4 mr-2" />
-                      Change Country
-                    </button>
-                  </div>
-                  <div className="grid grid-cols-2 gap-4">
-                    {tutorialCategories.map((category) => (
-                      <div key={category.name} className="space-y-2">
-                        <div className="flex items-center pb-2 mb-2 border-b border-[#2D2755]">
-                          <category.icon className="h-4 w-4 text-[#EA3A70] mr-2" />
-                          <h3 className="text-sm font-semibold text-white">
-                            {category.name}
-                          </h3>
-                        </div>
-                        <div className="space-y-1">
-                          {category.items.map((item) => (
-                            <Link
-                              key={item.name}
-                              to={item.href}
-                              className="block px-3 py-2 text-xs hover:bg-[#2D2755]/30 hover:text-[#EA3A70] rounded-md transition-colors"
-                              onClick={() => setOpenDropdown(null)}
-                            >
-                              <div className="flex items-center justify-between">
-                                <div className="font-medium text-white">
-                                  {item.name}
-                                </div>
-                                {item.countrySpecific && (
-                                  <span className="text-xs" aria-hidden="true">
-                                    {getCountryFlag(selectedCountry)}
-                                  </span>
-                                )}
-                              </div>
-                              <div className="text-xs text-gray-400">
-                                {item.description}
-                              </div>
-                            </Link>
-                          ))}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="mt-4 pt-3 border-t border-[#2D2755] text-center">
-                    <Link
-                      to="/tutorials"
-                      className="text-[#EA3A70] text-sm font-medium hover:underline"
-                      onClick={() => setOpenDropdown(null)}
-                    >
-                      View All Tutorials
-                    </Link>
-                  </div>
-                </div>
-              )}
-            </div>
+            {/* Tutorials Button */}
+            <Link
+              to="/tutorials/new-tutorial"
+              className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
+                location.pathname.startsWith('/tutorials')
+                  ? 'bg-[#EA3A70]/10 text-[#EA3A70]'
+                  : 'text-white hover:bg-[#1B1537] hover:text-white'
+              }`}
+            >
+              Tutorials
+            </Link>
 
             {/* Resources Dropdown - always last */}
             <div className="relative">
@@ -652,6 +413,9 @@ export function Header() {
             <Link to="/pricing" className={`block px-3 py-2 rounded-lg font-medium ${location.pathname === '/pricing' ? 'bg-[#EA3A70]/10 text-[#EA3A70]' : 'text-white hover:bg-[#2D2755]/30'}`} onClick={() => setIsMenuOpen(false)}>
               Pricing
             </Link>
+            <Link to="/tutorials/new-tutorial" className={`block px-3 py-2 rounded-lg font-medium ${location.pathname.startsWith('/tutorials') ? 'bg-[#EA3A70]/10 text-[#EA3A70]' : 'text-white hover:bg-[#2D2755]/30'}`} onClick={() => setIsMenuOpen(false)}>
+              Tutorials
+            </Link>
             {/* Mobile Resources Section */}
             <div className="space-y-1">
               <button onClick={() => toggleDropdown('mobile-resources')} className={`flex justify-between items-center w-full px-3 py-2 rounded-lg font-medium ${location.pathname.startsWith('/resources') ? 'bg-[#EA3A70]/10 text-[#EA3A70]' : 'text-white hover:bg-[#2D2755]/30'}`}>
@@ -688,57 +452,7 @@ export function Header() {
                   Change
                 </button>
               </div>
-              <button
-                onClick={() => toggleDropdown('mobile-tutorials')}
-                className={`flex justify-between items-center w-full px-3 py-2 rounded-lg font-medium ${
-                  location.pathname.startsWith('/tutorials')
-                    ? 'bg-[#EA3A70]/10 text-[#EA3A70]'
-                    : 'text-white hover:bg-[#2D2755]/30'
-                }`}
-              >
-                Tutorials
-                <ChevronDownIcon className="h-4 w-4" />
-              </button>
-              {openDropdown === 'mobile-tutorials' && (
-                <div className="pl-4 space-y-3 border-l border-[#2D2755] ml-3 py-2">
-                  {tutorialCategories.map((category) => (
-                    <div key={category.name} className="space-y-1">
-                      <div className="flex items-center">
-                        <category.icon className="h-4 w-4 text-[#EA3A70] mr-2" />
-                        <span className="text-sm font-medium text-white">
-                          {category.name}
-                        </span>
-                      </div>
-                      <div className="pl-6 space-y-1 mt-1">
-                        {category.items.map((item) => (
-                          <Link
-                            key={item.name}
-                            to={item.href}
-                            className="block px-2 py-1 rounded-md text-sm text-gray-300 hover:bg-[#2D2755]/30 hover:text-white"
-                            onClick={() => setIsMenuOpen(false)}
-                          >
-                            <div className="flex items-center justify-between">
-                              <span>{item.name}</span>
-                              {item.countrySpecific && (
-                                <span className="text-xs" aria-hidden="true">
-                                  {getCountryFlag(selectedCountry)}
-                                </span>
-                              )}
-                            </div>
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                  <Link
-                    to="/tutorials"
-                    className="block px-2 py-2 text-[#EA3A70] text-sm font-medium"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    View All Tutorials
-                  </Link>
-                </div>
-              )}
+
             </div>
             {/* Mobile menu login section */}
             <div className="pt-4 pb-2 border-t border-[#2D2755]">

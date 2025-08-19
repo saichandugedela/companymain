@@ -5,11 +5,11 @@ import { ServiceTemplate } from './pages/ServiceTemplate'
 import { EBranch } from './pages/EBranch'
 import { Tools } from './pages/Tools'
 import { Pricing } from './pages/Pricing'
-import { TutorialDetail } from './pages/TutorialDetail'
-import { BranchRegistrationTutorial } from './pages/tutorials/BranchRegistrationTutorial'
+import { NewTutorial } from './pages/tutorials/NewTutorial'
 import { CompanyFormationPage } from './pages/services/CompanyFormationPage'
 import { MailboxPage } from './pages/services/MailboxPage'
 import { AccountingPage } from './pages/services/AccountingPage'
+
 import { TaxFilingPage } from './pages/services/TaxFilingPage'
 import { CorporateSecretaryPage } from './pages/services/CorporateSecretaryPage'
 import { LegalPage } from './pages/services/LegalPage'
@@ -28,6 +28,7 @@ import { ChatbotWidget } from './components/ChatbotWidget'
 import { AboutUs } from './pages/AboutUs'
 import {SurveyForm} from './components/SurveyForm'
 import { NetherlandsProductPage } from './components/expansion/NetherlandsProductPage'
+import { Contact } from './pages/Contact'
 
 import './styles/globals.css'
 
@@ -37,6 +38,7 @@ export function App() {
     <Router>
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/contact" element={<Contact />} />
         <Route path="/services/company-formation" element={<CompanyFormationPage />} />
         <Route path="/services/mailbox" element={<MailboxPage />} />
         <Route path="/services/accounting" element={<AccountingPage />} />
@@ -54,20 +56,7 @@ export function App() {
         <Route path="/ebranch/branch-registration-requirements" element={<BranchRegistrationRequirements />} />
         <Route path="/tools" element={<Tools />} />
         <Route path="/pricing" element={<Pricing />} />
-        <Route path="/tutorials/:tutorialId" element={<TutorialDetail />} />
-        <Route path="/tutorials/branch-registration" element={<BranchRegistrationTutorial />} />
-        <Route path="/tutorials/branch-registration/:country" element={<BranchRegistrationTutorial />} />
-        <Route path="/tutorials/:country-vat-requirements" element={<TutorialDetail />} />
-        <Route path="/tutorials/:country-corporate-tax-filing" element={<TutorialDetail />} />
-        <Route path="/tutorials/:country-business-bank-account" element={<TutorialDetail />} />
-        <Route path="/tutorials/hiring-employees-:country" element={<TutorialDetail />} />
-        <Route path="/tutorials/:country-employment-contracts" element={<TutorialDetail />} />
-        <Route path="/tutorials/choosing-:country-business-entity" element={<TutorialDetail />} />
-        <Route path="/tutorials/setting-up-:country-company" element={<TutorialDetail />} />
-        <Route path="/tutorials/required-documents-:country" element={<TutorialDetail />} />
-        <Route path="/tutorials/:country-compliance-calendar" element={<TutorialDetail />} />
-        <Route path="/tutorials/:country-ubo-registration" element={<TutorialDetail />} />
-        <Route path="/tutorials/:country-business-financing" element={<TutorialDetail />} />
+        <Route path="/tutorials/new-tutorial" element={<NewTutorial />} />
         <Route path="/blog" element={<BlogPage />} />
         <Route path="/blog/:id" element={<BlogDetail />} />
         <Route path="/about-us" element={<AboutUs />} />
